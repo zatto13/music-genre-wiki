@@ -17,10 +17,10 @@ function parseInline(raw) {
     return `\x00CODE${codes.length - 1}\x00`;
   });
 
-  s = s.replace(/!\[([^\]]*)\]\((https?:\/\/[^\s)]+\vert{}[^\s)]+)\)/g,
+  s = s.replace(/!\[([^\]]*)\]\((https?:\/\/[^\s)]+|[^\s)]+)\)/g,
     (_, alt, url) => `<img class="wiki-img" src="${url}" alt="${alt}" loading="lazy">`);
 
-  // [表示名](/work/作品名) 形式の内部作品リンク（単体 [表示名] より先に変換）
+  // [表示名](/work/作品名) 形式の内部作品リンク
   s = s.replace(/\[([^\]]+)\]\((\/work\/[^)]+)\)/g, (_, label, workPath) => {
     const cleanLabel = label.trim();
     const rawQuery = workPath.replace(/^\/work\//i, '').trim();
@@ -33,6 +33,21 @@ function parseInline(raw) {
       return `<a class="wlink" data-work="${targetW.id}" title="作品: ${esc(targetW.title || '(無題)')}">${cleanLabel}</a>`;
     }
     return `<a class="wlink missing" data-missing="${esc(rawQuery)}" title="未登録の作品: ${esc(rawQuery)}">${cleanLabel}</a>`;
+  });
+
+  // [表示名](/item/アイテム名) 形式の内部アイテムリンク
+  s = s.replace(/\[([^\]]+)\]\((\/item\/[^)]+)\)/g, (_, label, itemPath) => {
+    const cleanLabel = label.trim();
+    const rawQuery = itemPath.replace(/^\/item\//i, '').trim();
+    const iQuery = rawQuery.toLowerCase();
+    const targetI = (db.items || []).find(it =>
+      String(it.id || '').toLowerCase() === iQuery ||
+      String(it.title || '').toLowerCase() === iQuery
+    );
+    if (targetI) {
+      return `<a class="wlink" data-item="${targetI.id}" title="アイテム: ${esc(targetI.title || '(無題)')}">${cleanLabel}</a>`;
+    }
+    return `<a class="wlink missing" data-missing="${esc(rawQuery)}" title="未登録のアイテム: ${esc(rawQuery)}">${cleanLabel}</a>`;
   });
 
   s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
@@ -76,6 +91,9 @@ function parseInline(raw) {
 
     const targetW = db.works.find(w => String(w.title || '').toLowerCase() === low);
     if (targetW) return `<a class="wlink" data-work="${targetW.id}">💿${label}</a>`;
+
+    const targetI = (db.items || []).find(it => String(it.title || '').toLowerCase() === low);
+    if (targetI) return `<a class="wlink" data-item="${targetI.id}">📌${label}</a>`;
 
     return `<a class="wlink missing" data-missing="${esc(name)}" title="未登録の項目（クリックで新規作成）">${label}</a>`;
   });
@@ -255,11 +273,12 @@ function drawWiki() {
   const box = $('#wiki');
   if (!box || viewOpt.mode !== 'wiki') return;
 
+  const hasSelection = Boolean(sel || selM || selW || selE || (typeof selI !== 'undefined' && selI));
   const navHtml = `
     <div class="wiki-nav">
       <button id="wikiHome">📚 全ジャンル目次</button>
-      <input type="search" id="wikiSearch" placeholder="ジャンル・作品・出来事を検索..." value="${esc(wikiQuery)}">
-      ${(sel || selM || selW || selE) ? `<button id="jumpToTl" title="この項目を選択した状態で年表に戻ります">📍 年表上の位置を見る</button>` : ''}
+      <input type="search" id="wikiSearch" placeholder="ジャンル・作品・出来事・アイテムを検索..." value="${esc(wikiQuery)}">
+      ${hasSelection ? `<button id="jumpToTl" title="この項目を選択した状態で年表に戻ります">📍 年表上の位置を見る</button>` : ''}
     </div>`;
 
   // 1. ジャンルが選択されている場合
@@ -278,6 +297,7 @@ function drawWiki() {
     const infG = relList(g, REL[3]).map(r => getEntity(r.e.b)).filter(Boolean);
     const relWorks = db.works.filter(w => (w.genres || []).includes(g.id)).sort((a,b) => (tOf(a)||0) - (tOf(b)||0));
     const relEvents = (db.events || []).filter(e => (e.genres || []).includes(g.id)).sort((a,b) => (tOf(a)||0) - (tOf(b)||0));
+    const relItems = (db.items || []).filter(it => (it.genres || []).includes(g.id)).sort((a,b) => (tOf(a)||0) - (tOf(b)||0));
 
     const chipLinks = arr => arr.length
       ? arr.map(x => `<a class="wlink" data-go="${x.id}">${esc(entityLabel(x))}</a>`).join('、')
@@ -319,6 +339,13 @@ function drawWiki() {
                 ${u ? `<audio controls preload="none" src="${esc(u)}" style="width:100%;height:28px;margin-top:8px" onclick="event.stopPropagation()"></audio>` : ''}
               </div>`;
             }).join('')}
+          </div></div>` : ''}
+
+          ${relItems.length ? `<div class="wiki-section"><h3>📌 関連アイテム (${relItems.length})</h3><div class="wiki-cards">
+            ${relItems.map(it => `<div class="wiki-card" data-item="${it.id}">
+              <h4><span>${esc(it.title || '(無題)')}</span><span class="hint">${dlabel(it)}</span></h4>
+              ${it.desc ? `<p>${esc(it.desc)}</p>` : ''}
+            </div>`).join('')}
           </div></div>` : ''}
         </div>
 
@@ -420,7 +447,7 @@ function drawWiki() {
     return;
   }
 
-  // 3. 出来事または作品が選択されている場合
+  // 3. 出来事・作品・汎用アイテムが選択されている場合
   const ev = (db.events || []).find(x => x.id === selE);
   if (ev && !wikiQuery) {
     const gl = (ev.genres || []).map(gen).filter(Boolean);
@@ -461,6 +488,25 @@ function drawWiki() {
     return;
   }
 
+  const it = (typeof selI !== 'undefined' && selI) ? (db.items || []).find(x => x.id === selI) : null;
+  if (it && !wikiQuery) {
+    const gl = (it.genres || []).map(gen).filter(Boolean);
+    box.innerHTML = `<div class="wiki-wrap">${navHtml}
+      <article class="wiki-article" style="grid-template-columns:1fr">
+        <div>
+          <div class="wiki-sub">📌 アイテム</div>
+          <h2 class="wiki-title">${esc(it.title || '(無題)')}</h2>
+          <div class="wiki-sub">発生時期: <strong>${dlabel(it)}</strong></div>
+          ${formatWikiText(it.desc)}
+          <div class="wiki-section"><h3>関連するジャンル</h3>
+            <p>${gl.map(x => `<a class="wlink" data-go="${x.id}">${esc(wGLabel(x).name)} (${yr(x)})</a>`).join('、') || '<span class="hint">なし</span>'}</p>
+          </div>
+        </div>
+      </article>
+    </div>`;
+    return;
+  }
+
   // 4. 未選択時 または 検索時：全ジャンルのポータル目次を表示
   const q = wikiQuery.trim().toLowerCase();
   const filteredG = [...db.genres].sort(byBorn).filter(x => {
@@ -474,6 +520,7 @@ function drawWiki() {
   });
   const filteredE = (db.events || []).filter(x => q && (String(x.title || '').toLowerCase().includes(q) || String(x.desc || '').toLowerCase().includes(q)));
   const filteredW = db.works.filter(x => q && (String(x.title || '').toLowerCase().includes(q) || String(x.artist || '').toLowerCase().includes(q)));
+  const filteredI = (db.items || []).filter(x => q && (String(x.title || '').toLowerCase().includes(q) || String(x.desc || '').toLowerCase().includes(q)));
 
   let portalHtml = `<div class="wiki-wrap">${navHtml}`;
   if (!q) {
@@ -488,6 +535,15 @@ function drawWiki() {
     </div>`).join('')}
   </div></div>`;
 
+  if (!q && (db.items || []).length) {
+    portalHtml += `<div class="wiki-section"><h3>📌 アイテム一覧 (${db.items.length}件)</h3><div class="wiki-cards">
+      ${[...db.items].sort((a,b) => (tOf(a)||0) - (tOf(b)||0)).map(x => `<div class="wiki-card" data-item="${x.id}">
+        <h4><span>${esc(x.title || '(無題)')}</span><span class="hint">${dlabel(x)}</span></h4>
+        <p>${esc(x.desc || '（説明未入力）')}</p>
+      </div>`).join('')}
+    </div></div>`;
+  }
+
   if (filteredE.length) {
     portalHtml += `<div class="wiki-section"><h3>一致した出来事 (${filteredE.length}件)</h3><div class="wiki-cards">
       ${filteredE.map(x => `<div class="wiki-card" data-event="${x.id}"><h4><span>⚡ ${esc(x.title)}</span><span class="hint">${dlabel(x)}</span></h4><p>${esc(x.desc || '')}</p></div>`).join('')}
@@ -496,6 +552,11 @@ function drawWiki() {
   if (filteredW.length) {
     portalHtml += `<div class="wiki-section"><h3>一致した作品 (${filteredW.length}件)</h3><div class="wiki-cards">
       ${filteredW.map(x => `<div class="wiki-card" data-work="${x.id}"><h4><span>💿 ${esc(x.title)}</span><span class="hint">${dlabel(x)}</span></h4><p>${esc(x.artist || '')}</p></div>`).join('')}
+    </div></div>`;
+  }
+  if (filteredI.length) {
+    portalHtml += `<div class="wiki-section"><h3>一致したアイテム (${filteredI.length}件)</h3><div class="wiki-cards">
+      ${filteredI.map(x => `<div class="wiki-card" data-item="${x.id}"><h4><span>📌 ${esc(x.title)}</span><span class="hint">${dlabel(x)}</span></h4><p>${esc(x.desc || '')}</p></div>`).join('')}
     </div></div>`;
   }
   portalHtml += `</div>`;
@@ -508,7 +569,7 @@ function drawWiki() {
 document.addEventListener('click', e => {
   if (e.target.id === 'modeTl') { setMode('tl'); return; }
   if (e.target.id === 'modeWiki') { setMode('wiki'); return; }
-  if (e.target.id === 'wikiHome') { wikiQuery = ''; sel = selM = selW = selE = null; render(); return; }
+  if (e.target.id === 'wikiHome') { wikiQuery = ''; sel = selM = selW = selE = selI = null; render(); return; }
   if (e.target.id === 'jumpToTl') { setMode('tl'); return; }
 
   const miss = e.target.closest('[data-missing]');
@@ -518,13 +579,13 @@ document.addEventListener('click', e => {
       const id = 'g' + Date.now().toString(36);
       const curG = gen(sel);
       db.genres.push({ id, name: newName, born: curG && curG.born != null ? curG.born : 2000, desc: '' });
-      sel = id; selM = selW = selE = null;
+      sel = id; selM = selW = selE = selI = null;
       save(); render();
     }
     return;
   }
 
-  if (viewOpt.mode === 'wiki' && (e.target.closest('[data-go]') || e.target.closest('[data-major]') || e.target.closest('[data-work]') || e.target.closest('[data-event]'))) {
+  if (viewOpt.mode === 'wiki' && (e.target.closest('[data-go]') || e.target.closest('[data-major]') || e.target.closest('[data-work]') || e.target.closest('[data-event]') || e.target.closest('[data-item]'))) {
     wikiQuery = '';
   }
 });
@@ -540,9 +601,9 @@ document.addEventListener('dblclick', e => {
   const node = e.target.closest('.node');
   const evnode = e.target.closest('.evnode');
   const work = e.target.closest('.work');
-  if (node) { sel = node.dataset.go; selM = selW = selE = null; setMode('wiki'); }
-  else if (evnode) { selE = evnode.dataset.event; sel = selM = selW = null; setMode('wiki'); }
-  else if (work) { selW = work.dataset.work; sel = selM = selE = null; setMode('wiki'); }
+  if (node) { sel = node.dataset.go; selM = selW = selE = selI = null; setMode('wiki'); }
+  else if (evnode) { selE = evnode.dataset.event; sel = selM = selW = selI = null; setMode('wiki'); }
+  else if (work) { selW = work.dataset.work; sel = selM = selE = selI = null; setMode('wiki'); }
 });
 
 function setMode(m) {
@@ -584,7 +645,6 @@ document.addEventListener('click', ev => {
   syncReadonlyMode();
 });
 
-// 初期ロード時にも反映
 if (typeof viewOpt !== 'undefined' && viewOpt.readonly === undefined) {
   viewOpt.readonly = false;
 }

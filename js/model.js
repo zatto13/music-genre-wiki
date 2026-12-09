@@ -6,16 +6,13 @@ const isLatinText = s =>
 const ALIAS_LANGS = ['ja', 'en', 'kan'];
 const ALIAS_LANG_LABEL = { ja: '日', en: '英', kan: '漢' };
 
-// js/model.js の detectAliasLang と normalizeAliases 付近を差し替え
 const detectAliasLang = txt => {
   const s = String(txt ?? '').trim();
   if (!s) return 'en';
-  // 日本語文字（かな・漢字）が含まれる場合は基本 'ja' とする（明示タグ 'kan' は維持される）
   if (/[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf]/.test(s)) return 'ja';
   return 'en';
 };
 
-// g.name を変更・昇格した際、表示モードと矛盾しないように names スロットを同期する
 function syncNameToSlots(g, newName, preferredLang = null) {
   if (!g) return;
   const clean = String(newName ?? '').trim();
@@ -64,6 +61,7 @@ function normalize() {
   if (!Array.isArray(db.majors)) db.majors = [];
   if (!Array.isArray(db.works)) db.works = [];
   if (!Array.isArray(db.events)) db.events = [];
+  if (!Array.isArray(db.items)) db.items = [];
 
   db.works.forEach(w => {
     w.title = String(w.title ?? '');
@@ -82,6 +80,14 @@ function normalize() {
     if (!Array.isArray(ev.genres)) ev.genres = [];
   });
 
+  db.items.forEach(it => {
+    it.title = String(it.title ?? '');
+    it.desc = String(it.desc ?? '');
+    const y = parseInt(it.year, 10);
+    it.year = isNaN(y) ? null : y;
+    if (!Array.isArray(it.genres)) it.genres = [];
+  });
+
   db.genres.forEach(g => {
     const n = parseInt(g.born, 10);
     g.born = isNaN(n) ? null : n;
@@ -91,12 +97,10 @@ function normalize() {
 
     g.aliases = normalizeAliases(g.aliases);
 
-    // 言語ごとのスロット (ja / en) の正規化
     const rawNames = (g.names && typeof g.names === 'object') ? g.names : {};
     const ja = String(rawNames.ja ?? '').trim();
     let en = String(rawNames.en ?? '').trim();
 
-    // enスロットが未設定で、元のg.nameが英語表記ならenスロットに補完する
     if (!en && isLatinText(g.name)) {
       en = g.name.trim();
     }
@@ -120,6 +124,7 @@ function normalize() {
   db.genres.forEach(g => normD(g, 'bm', 'bd', 'bp'));
   db.works.forEach(w => normD(w, 'ym', 'yd', 'yp'));
   db.events.forEach(ev => normD(ev, 'ym', 'yd', 'yp'));
+  db.items.forEach(it => normD(it, 'ym', 'yd', 'yp'));
 
   db.majors.forEach(m => {
     if (!/^#[0-9a-f]{6}$/i.test(m.color)) m.color = '#888888';
@@ -135,8 +140,6 @@ function normalize() {
   });
 }
 
-// 現在の言語モードに応じた「主表示名」と「別名リスト」を返す
-// ルール: 指定言語スロット -> 英語(en)スロット -> 既存 g.name の順でフォールバック
 function resolveGenreLabel(g, langMode = (typeof viewOpt !== 'undefined' && viewOpt.lang) || 'en') {
   if (!g) return { name: '', aliases: [] };
 
@@ -153,13 +156,10 @@ function resolveGenreLabel(g, langMode = (typeof viewOpt !== 'undefined' && view
 
   let primary = '';
   if (langMode === 'ja') {
-    // 日本語スロット / 日本語別名 -> 現在のメイン名 -> 英語スロット / 英語別名 -> その他
     primary = ja || jaAlias || baseName || en || enAlias || kan || kanAlias;
   } else if (langMode === 'en') {
-    // 英語スロット / 英語別名 -> 現在のメイン名 -> 日本語 / 漢語
     primary = en || enAlias || baseName || ja || jaAlias || kan || kanAlias;
   } else if (langMode === 'kan') {
-    // 漢語スロット / 漢語別名 -> 現在のメイン名 -> 英語 -> 日本語
     primary = kan || kanAlias || baseName || en || enAlias || ja || jaAlias;
   } else {
     primary = String(names[langMode] ?? '').trim() || baseName || en || ja;

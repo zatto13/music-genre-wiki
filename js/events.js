@@ -1,9 +1,32 @@
+if (typeof selI === 'undefined') window.selI = null;
+
+function addItem(gid = null) {
+  if (!Array.isArray(db.items)) db.items = [];
+  const id = 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  const g = gid ? gen(gid) : null;
+  db.items.push({
+    id,
+    title: '新しいアイテム',
+    year: g && g.born != null ? g.born : null,
+    ym: null,
+    yd: null,
+    yp: null,
+    desc: '',
+    genres: gid ? [gid] : []
+  });
+  selI = id;
+  sel = selM = selW = selE = null;
+  save();
+  render();
+}
+
 const render = () => {
   const isWiki = viewOpt.mode === 'wiki';
   if ($('#tl')) $('#tl').hidden = isWiki;
   if ($('#wiki')) $('#wiki').hidden = !isWiki;
   if ($('#modeTl')) $('#modeTl').classList.toggle('active', !isWiki);
   if ($('#modeWiki')) $('#modeWiki').classList.toggle('active', isWiki);
+  if (typeof syncModeClass === 'function') syncModeClass();
   if (isWiki) drawWiki(); else drawTimeline();
   drawPanel();
   drawRelBar();
@@ -17,8 +40,10 @@ document.addEventListener('click', ev => {
         mj = t.closest('[data-major]'),
         wk = t.closest('[data-work]'),
         evEl = t.closest('[data-event]'),
+        itEl = t.closest('[data-item]'),
         rmwg = t.closest('[data-rmwg]'),
         rmeg = t.closest('[data-rmeg]'),
+        rmig = t.closest('[data-rmig]'),
         rmsub = t.closest('[data-rmsubroot]'),
         delsub = t.closest('[data-delsub]'),
         mvm = t.closest('[data-mvm]'),
@@ -57,6 +82,12 @@ document.addEventListener('click', ev => {
     save(); render(); return;
   }
 
+  if (rmig) {
+    const [iid, gid] = rmig.dataset.rmig.split(':'), itObj = (db.items || []).find(x => x.id === iid);
+    if (itObj) itObj.genres = itObj.genres.filter(x => x !== gid);
+    save(); render(); return;
+  }
+
   if (rmsub) {
     const [sid, gid] = rmsub.dataset.rmsubroot.split(':'), m = db.majors.find(x => x.id === selM);
     const sb = m && m.subs.find(x => x.id === sid);
@@ -81,6 +112,7 @@ document.addEventListener('click', ev => {
 
   if (t.id === 'addWG') { addWork(sel); return; }
   if (t.id === 'addEG') { addEvent(sel); return; }
+  if (t.id === 'addIG') { addItem(sel); return; }
 
   if (rmalias) {
     const g = gen(sel);
@@ -116,6 +148,7 @@ document.addEventListener('click', ev => {
         });
         (db.events || []).forEach(e => { if (e.desc) e.desc = syncText(e.desc); });
         db.works.forEach(w => { if (w.desc) w.desc = syncText(w.desc); });
+        (db.items || []).forEach(it => { if (it.desc) it.desc = syncText(it.desc); });
 
         save(); render();
       }
@@ -142,38 +175,46 @@ document.addEventListener('click', ev => {
 
   if (mj) {
     selM = mj.dataset.major;
-    sel = selW = selE = null;
+    sel = selW = selE = selI = null;
     render();
     return;
   }
   if (wk) {
     selW = wk.dataset.work;
-    sel = selM = selE = null;
+    sel = selM = selE = selI = null;
     render();
     return;
   }
   if (evEl) {
     selE = evEl.dataset.event;
-    sel = selM = selW = null;
+    sel = selM = selW = selI = null;
+    render();
+    return;
+  }
+  if (itEl) {
+    selI = itEl.dataset.item;
+    sel = selM = selW = selE = null;
     render();
     return;
   }
   if (go) {
     const gid = go.dataset.go;
     if (db.majors.some(x => x.id === gid)) {
-      selM = gid; sel = selW = selE = null;
+      selM = gid; sel = selW = selE = selI = null;
     } else if ((db.events || []).some(x => x.id === gid)) {
-      selE = gid; sel = selM = selW = null;
+      selE = gid; sel = selM = selW = selI = null;
     } else if ((db.works || []).some(x => x.id === gid)) {
-      selW = gid; sel = selM = selE = null;
+      selW = gid; sel = selM = selE = selI = null;
+    } else if ((db.items || []).some(x => x.id === gid)) {
+      selI = gid; sel = selM = selW = selE = null;
     } else {
-      sel = gid; selM = selW = selE = null;
+      sel = gid; selM = selW = selE = selI = null;
     }
     render();
     return;
   }
 
-  if (t.id === 'svg') { sel = selM = selW = selE = null; render(); return; }
+  if (t.id === 'svg') { sel = selM = selW = selE = selI = null; render(); return; }
 
   if (t.id === 'del') {
     const g = gen(sel);
@@ -183,6 +224,7 @@ document.addEventListener('click', ev => {
       db.majors.forEach(m => m.roots = m.roots.filter(x => x !== sel));
       db.works.forEach(w => w.genres = w.genres.filter(x => x !== sel));
       (db.events || []).forEach(e => e.genres = e.genres.filter(x => x !== sel));
+      (db.items || []).forEach(it => it.genres = it.genres.filter(x => x !== sel));
       sel = null; save(); render();
     }
     return;
@@ -216,6 +258,15 @@ document.addEventListener('click', ev => {
     return;
   }
 
+  if (t.id === 'delI') {
+    const itObj = (db.items || []).find(x => x.id === selI);
+    if (itObj && confirm(`アイテム「${itObj.title}」を削除します。`)) {
+      db.items = db.items.filter(x => x.id !== selI);
+      selI = null; save(); render();
+    }
+    return;
+  }
+
   const newRelBtn = t.closest('[data-newrel-add]');
   if (newRelBtn) {
     const k = newRelBtn.dataset.newrelAdd;
@@ -245,6 +296,12 @@ document.addEventListener('click', ev => {
 
 document.addEventListener('change', ev => {
   const t = ev.target;
+  if (t.id === 'addMenu' && t.value === 'item') {
+    t.value = '';
+    addItem(sel);
+    return;
+  }
+
   if (t.id === 'f-wpick' && t.files && t.files[0]) {
     const player = $('#wplayer');
     if (player) { player.src = URL.createObjectURL(t.files[0]); player.play(); }
@@ -291,13 +348,19 @@ document.addEventListener('change', ev => {
     const eObj = (db.events || []).find(x => x.id === (fromGenre ? t.value : selE)), gid = fromGenre ? sel : t.value;
     if (eObj && !eObj.genres.includes(gid)) eObj.genres.push(gid);
     save(); render();
+  } else if (t.dataset.addig) {
+    const fromGenre = t.dataset.addig === 'g';
+    const itObj = (db.items || []).find(x => x.id === (fromGenre ? t.value : selI)), gid = fromGenre ? sel : t.value;
+    if (itObj && !itObj.genres.includes(gid)) itObj.genres.push(gid);
+    save(); render();
   }
 });
 
 document.addEventListener('input', ev => {
   const t = ev.target, id = t.id, v = t.value;
   const g = gen(sel), m = db.majors.find(x => x.id === selM),
-        w = db.works.find(x => x.id === selW), eObj = (db.events || []).find(x => x.id === selE);
+        w = db.works.find(x => x.id === selW), eObj = (db.events || []).find(x => x.id === selE),
+        itObj = (db.items || []).find(x => x.id === selI);
 
   if (id === 'f-name' && g) g.name = v || '(無名)';
   else if (DMAP[id] && g && id.startsWith('f-b')) { setDateField(g, id, v); updatePrev(g); }
@@ -318,6 +381,9 @@ document.addEventListener('input', ev => {
   else if (id === 'f-etitle' && eObj) eObj.title = v;
   else if (DMAP[id] && eObj && id.startsWith('f-e')) { setDateField(eObj, id, v); updatePrev(eObj); }
   else if (id === 'f-edesc' && eObj) eObj.desc = v;
+  else if (id === 'f-ititle' && itObj) itObj.title = v;
+  else if (DMAP[id] && itObj && id.startsWith('f-i')) { setDateField(itObj, id, v); updatePrev(itObj); }
+  else if (id === 'f-idesc' && itObj) itObj.desc = v;
   else return;
   save();
   if (viewOpt.mode === 'wiki') drawWiki(); else drawTimeline();

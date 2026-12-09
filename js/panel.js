@@ -18,7 +18,7 @@ function subsHtml(m, mem) {
 function enhanceSelects() {
   document.querySelectorAll('#panel select').forEach(sel => {
     if (sel.dataset.enhanced) return;
-    if (!sel.dataset.add && !sel.dataset.addroot && !sel.dataset.addwg && !sel.dataset.addeg && !sel.dataset.addsubroot) return;
+    if (!sel.dataset.add && !sel.dataset.addroot && !sel.dataset.addwg && !sel.dataset.addeg && !sel.dataset.addig && !sel.dataset.addsubroot) return;
     sel.dataset.enhanced = '1';
     
     const wrap = document.createElement('div');
@@ -198,6 +198,21 @@ function drawEventPanel(ev) {
   enhanceSelects();
 }
 
+function drawItemPanel(it) {
+  const gl = (it.genres || []).map(gen).filter(Boolean);
+  let h = `<label>名前<input id="f-ititle" value="${esc(it.title)}"></label>
+  ${dateFieldsHtml(it, '発生時期', ['f-iyear', 'f-im', 'f-id', 'f-ip'])}
+  <label>説明<textarea id="f-idesc" placeholder="概要や他アイテムへの [リンク] など...">${esc(it.desc || '')}</textarea></label>
+  <div class="rel"><h4>関連ジャンル</h4><div class="chips">` +
+    gl.map(g => `<span class="chip"><span data-go="${g.id}">${esc(g.name)}</span><button data-rmig="${it.id}:${g.id}" title="関連から外す" aria-label="関連から外す">×</button></span>`).join('') +
+    `</div><select data-addig="i"><option value="">関連づけるジャンルを選ぶ</option>` +
+    [...db.genres].sort(byBorn).filter(g => !it.genres.includes(g.id)).map(g => `<option value="${g.id}">${esc(g.name)}(${yr(g)})</option>`).join('') +
+    `</select></div>`;
+  h += `<p class="hint">汎用アイテム同士の関連は、説明文中の [アイテム名] や [表示名](/item/アイテム名) で記述できます。</p><button class="del" id="delI">このアイテムを削除</button>`;
+  $('#panel').innerHTML = h;
+  enhanceSelects();
+}
+
 function drawPanel() {
   if (selW) {
     const wk = db.works.find(x => x.id === selW);
@@ -209,11 +224,15 @@ function drawPanel() {
     if (ev) return drawEventPanel(ev);
     selE = null;
   }
+  if (typeof selI !== 'undefined' && selI) {
+    const it = (db.items || []).find(x => x.id === selI);
+    if (it) return drawItemPanel(it);
+    selI = null;
+  }
   if (sel) {
     const g = gen(sel);
     if (g) {
       selM = null;
-      // ここから下は既存の「ジャンル g の編集パネル描画」へそのまま進む
     } else {
       sel = null;
     }
@@ -223,7 +242,7 @@ function drawPanel() {
     if (m) return drawMajorPanel(m);
     selM = null;
   }
-  // 以下、未選択時のリスト表示...
+
   const g = gen(sel);
   if (!g) {
     let h = '<p class="hint">年表上の要素、または下のリストから選んで編集できます。</p>';
@@ -242,7 +261,14 @@ function drawPanel() {
       h += db.works.map(w => `<span class="chip"><span data-work="${w.id}">${esc(w.title || '(無題)')}</span></span>`).join('');
       h += '</div></div>';
     }
-    if (!db.majors.length && !db.works.length && !(db.events && db.events.length)) h += '<p class="hint">大ジャンルや作品・出来事がありません。</p>';
+    if (db.items && db.items.length) {
+      h += '<div class="rel"><h4>汎用アイテム一覧</h4><div class="chips">';
+      h += db.items.map(it => `<span class="chip"><span data-item="${it.id}">${esc(it.title || '(無題)')}</span></span>`).join('');
+      h += '</div></div>';
+    }
+    if (!db.majors.length && !db.works.length && !(db.events && db.events.length) && !(db.items && db.items.length)) {
+      h += '<p class="hint">大ジャンルや作品・出来事・アイテムがありません。</p>';
+    }
     $('#panel').innerHTML = h;
 
     const list = $('#major-list');
@@ -275,7 +301,7 @@ function drawPanel() {
             this.dataset.drop = 'after';
           }
         });
-        el.addEventListener('dragleave', function(e) {
+        el.addEventListener('dragleave', function() {
           if (this !== dragged) {
             this.style.borderTop = '';
             this.style.borderBottom = '';
@@ -301,6 +327,7 @@ function drawPanel() {
     }
     return;
   }
+
   let h = `<label>名前<input id="f-name" value="${esc(g.name)}"></label>
 
   ${dateFieldsHtml(g, '誕生', ['f-born', 'f-bm', 'f-bd', 'f-bp'])}
@@ -350,7 +377,6 @@ function drawPanel() {
       db.majors.filter(o => o.id !== g.id && !used.has(o.id)).map(o => `<option value="${o.id}">${esc(o.name)}</option>`).join('') +
       `</optgroup></select>`;
 
-    // ジャンル選択中（gが存在）かつ、下位派生(h)・影響先(i)・源流(s)で新規作成フォームを表示
     if (g && (d.t === 'h' || d.t === 'i' || d.t === 's')) {
       h += `<div style="display:flex;gap:6px;margin-top:6px;align-items:center">
         <input data-newrel-name="${d.k}" placeholder="新しい${d.label}ジャンル名..." style="flex:1;min-width:0;padding:5px 8px;background:var(--bg);border:1px solid var(--line);border-radius:6px;font-size:13px">
@@ -378,6 +404,11 @@ function drawPanel() {
     `</div><select data-addeg="g"><option value="">既存の出来事をこのジャンルに関連づける</option>` +
     (db.events || []).filter(e => !e.genres.includes(g.id)).map(e => `<option value="${e.id}">${esc(e.title || '(無題)')}(${yr(e)})</option>`).join('') +
     `</select><button id="addEG" style="margin-top:6px">このジャンルの出来事を新規追加</button></div>`;
+  h += `<div class="rel"><h4>関連アイテム</h4><div class="chips">` +
+    (db.items || []).filter(it => it.genres.includes(g.id)).map(it => `<span class="chip"><span data-item="${it.id}">${esc(it.title || '(無題)')}</span><button data-rmig="${it.id}:${g.id}" title="このジャンルから外す" aria-label="このジャンルから外す">×</button></span>`).join('') +
+    `</div><select data-addig="g"><option value="">既存のアイテムをこのジャンルに関連づける</option>` +
+    (db.items || []).filter(it => !it.genres.includes(g.id)).map(it => `<option value="${it.id}">${esc(it.title || '(無題)')}(${yr(it)})</option>`).join('') +
+    `</select><button id="addIG" style="margin-top:6px">このジャンルのアイテムを新規追加</button></div>`;
   h += `<p class="hint">関係は片側だけ登録すれば、反対側にも自動で表示されます。</p><button class="del" id="del">このジャンルを削除</button>`;
   $('#panel').innerHTML = h;
   enhanceSelects();

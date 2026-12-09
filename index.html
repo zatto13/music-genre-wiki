@@ -24,16 +24,17 @@
         <button data-lang="ja" title="日本語スロットを優先（未設定時は英語標準）">JA</button>
         <button data-lang="kan" title="漢字表記スロット・別名を優先（未設定時は英語標準）">漢</button>
       </div>
-      <select class="primary" id="addMenu" style="padding:5px 12px; font-weight:bold; cursor:pointer; background:var(--ink); color:var(--bg); border:1px solid var(--ink); border-radius:6px; outline:none;">
+      <select class="primary edit-only" id="addMenu" style="padding:5px 12px; font-weight:bold; cursor:pointer; background:var(--ink); color:var(--bg); border:1px solid var(--ink); border-radius:6px; outline:none;">
         <option value="" disabled selected hidden>＋ 追加する...</option>
         <option value="genre" style="background:var(--panel); color:var(--ink);">ジャンルを追加</option>
         <option value="major" style="background:var(--panel); color:var(--ink);">大ジャンルを追加</option>
         <option value="work" style="background:var(--panel); color:var(--ink);">作品を追加</option>
         <option value="event" style="background:var(--panel); color:var(--ink);">出来事を追加</option>
+        <option value="item" style="background:var(--panel); color:var(--ink);">汎用アイテムを追加</option>
       </select>
-      <button id="rel" aria-pressed="false" title="選んだ大ジャンルを、一時的に年表へ反映させない">大ジャンル一時解除</button>
-      <button id="exp">JSONに書き出す</button>
-      <button id="imp">JSONを読み込む</button>
+      <button id="rel" class="tl-only" aria-pressed="false" title="選んだ大ジャンルを、一時的に年表へ反映させない">大ジャンル一時解除</button>
+      <button id="exp" class="tl-only">JSONに書き出す</button>
+      <button id="imp" class="edit-only">JSONを読み込む</button>
       <input type="file" id="file" accept=".json,application/json" hidden>
       <span class="legend tl-only"><span><i></i>上位 → 下位</span><span><i class="d"></i>源流 → 影響先</span><span><i class="m"></i>大ジャンルの起点</span></span>
       <label class="opt tl-only"><input type="checkbox" id="newTop">新しいジャンルを上に</label>
