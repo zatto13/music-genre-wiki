@@ -353,6 +353,7 @@ function drawWiki() {
           <div class="wiki-infobox-head" style="background:${headBg};color:${headFg}">${esc(curLabel.name)}</div>
           <table>
             <tr><th>誕生時期</th><td>${dlabel(g)}</td></tr>
+            <tr><th>発祥国</th><td>${g.originCountry ? esc(g.originCountry) : '<span class="hint">—</span>'}</td></tr>
             <tr><th>別名</th><td>${aliasHtml}</td></tr>
             <tr><th>大ジャンル</th><td>${mList.length ? mList.map(m => `<a class="wlink" data-major="${m.id}">${esc(m.name)}</a>`).join('、') : '<span class="hint">未所属</span>'}</td></tr>
             <tr><th>上位系統</th><td>${chipLinks(upG)}</td></tr>

@@ -94,6 +94,7 @@ function normalize() {
     const w = parseFloat(g.weight);
     g.weight = isNaN(w) ? null : w;
     g.name = String(g.name ?? '');
+    g.originCountry = String(g.originCountry ?? '').trim();
 
     g.aliases = normalizeAliases(g.aliases);
 

@@ -328,7 +328,14 @@ function drawPanel() {
     return;
   }
 
+  const countryOptions = [...new Set(
+    db.genres.map(x => String(x.originCountry ?? '').trim()).filter(Boolean)
+  )];
+
   let h = `<label>名前<input id="f-name" value="${esc(g.name)}"></label>
+<label>発祥国<input id="f-country" list="country-list" value="${esc(g.originCountry || '')}" placeholder="例: イギリス、日本、アメリカ...">
+  <datalist id="country-list">${countryOptions.map(c => `<option value="${esc(c)}"></option>`).join('')}</datalist>
+</label>
 
   ${dateFieldsHtml(g, '誕生', ['f-born', 'f-bm', 'f-bd', 'f-bp'])}
   

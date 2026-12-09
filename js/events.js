@@ -363,6 +363,7 @@ document.addEventListener('input', ev => {
         itObj = (db.items || []).find(x => x.id === selI);
 
   if (id === 'f-name' && g) g.name = v || '(無名)';
+  else if (id === 'f-country' && g) g.originCountry = v.trim();
   else if (DMAP[id] && g && id.startsWith('f-b')) { setDateField(g, id, v); updatePrev(g); }
   else if (id === 'f-desc' && g) g.desc = v;
   else if (id === 'f-weight' && g) { const n = parseFloat(v); g.weight = isNaN(n) ? null : Math.max(0, Math.min(100, n)); }
