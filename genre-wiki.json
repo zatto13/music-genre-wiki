@@ -18,13 +18,14 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9cc68b",
       "name": "雅楽",
       "born": 800,
-      "desc": "# 雅楽\n\n**雅楽**（ががく）とは、古代日本において貴族社会のなかに成立した、[声楽]・[舞楽]・[器楽]の総称である。日本古来の歌舞である「[国風歌舞]（くにぶりのうたまい）」をはじめ、大陸や朝鮮半島等から伝来した外来の楽舞、そしてそれらが日本化される過程で生まれた新種目によって構成される。1200年以上の歴史を有する我が国の伝統的古典音楽であり、特に[管絃]は世界に現存する最古のオーケストラとも称される。\n\n## 概説と歴史\n\n奈良時代から平安時代にかけて、雅楽は宮廷のみならず、寺院や神社における法会や神事においても盛んに演奏された。平安時代に入ると、遣唐使の廃止などを背景に日本独自の様式への整流が進み、仁明天皇自らが作曲を行うなど創作活動の頂点を迎えた。平安、京都、奈良、大阪の専門の演奏家（楽家）の手によって一千年以上にわたり途絶えることなく継承され、今日においては宮内庁式部職楽部や民間の演奏団体へとその技芸が受け継がれている。\n\n外国においては王朝の消滅等に伴いこうした伝統的宮廷音楽の多くが断絶を余儀なくされたなか、日本においては為政者が交代しつつも天皇制が存続し続けたことにより、儀式音楽として奇跡的な保存を見た。\n\n## 種目および編成\n\n雅楽はその構成によっていくつかの種目に大別される。\n\n* **[管絃]（かんげん）**\n* 舞を伴わない器楽の合奏形態であり、日本独自の室内楽としての性格を持つ。\n* 主な使用楽器として、龍笛・篳篥・笙の管楽器、楽箏・楽琵琶の弦楽器、および鉦鼓・太鼓・鞨鼓などの多様な打楽器が用いられ、「三管両絃三鼓」の編成を基本とする。\n\n\n* **[舞楽]（ぶがく）**\n* 舞を伴う楽舞であり、中国やインド、林邑（南ベトナム）などから伝来した「[唐楽]（左方）」と、朝鮮半島や中国北東方面から伝来した「[高麗楽]（右方）」に大別される。\n\n\n* **[国風歌舞]（くにぶりのうたまい）**\n* 神道系および皇室系の神事において奏される、日本固有の古来からの歌舞である。\n\n\n* **[謡物]（うたいもの）**\n* 平安貴族の間に流行した歌唱楽曲群であり、催馬楽や朗詠などがこれに該当する。",
+      "desc": "**雅楽**（ががく）とは、古代日本において貴族社会のなかに成立した、[声楽]・[舞楽]・[器楽]の総称である。日本古来の歌舞である「[国風歌舞]（くにぶりのうたまい）」をはじめ、大陸や朝鮮半島等から伝来した外来の楽舞、そしてそれらが日本化される過程で生まれた新種目によって構成される。1200年以上の歴史を有する我が国の伝統的古典音楽であり、特に[管絃]は世界に現存する最古のオーケストラとも称される。\n\n## 概説と歴史\n\n奈良時代から平安時代にかけて、雅楽は宮廷のみならず、寺院や神社における法会や神事においても盛んに演奏された。平安時代に入ると、遣唐使の廃止などを背景に日本独自の様式への整流が進み、仁明天皇自らが作曲を行うなど創作活動の頂点を迎えた。平安、京都、奈良、大阪の専門の演奏家（楽家）の手によって一千年以上にわたり途絶えることなく継承され、今日においては宮内庁式部職楽部や民間の演奏団体へとその技芸が受け継がれている。\n\n外国においては王朝の消滅等に伴いこうした伝統的宮廷音楽の多くが断絶を余儀なくされたなか、日本においては為政者が交代しつつも天皇制が存続し続けたことにより、儀式音楽として奇跡的な保存を見た。\n\n## 種目および編成\n\n雅楽はその構成によっていくつかの種目に大別される。\n\n### [管絃]（かんげん）\n* 舞を伴わない器楽の合奏形態であり、日本独自の室内楽としての性格を持つ。\n* 主な使用楽器として、龍笛・篳篥・笙の管楽器、楽箏・楽琵琶の弦楽器、および鉦鼓・太鼓・鞨鼓などの多様な打楽器が用いられ、「三管両絃三鼓」の編成を基本とする。\n\n### [舞楽]（ぶがく）\n* 舞を伴う楽舞であり、中国やインド、林邑（南ベトナム）などから伝来した「[唐楽]（左方）」と、朝鮮半島や中国北東方面から伝来した「[高麗楽]（右方）」に大別される。\n\n### [国風歌舞]（くにぶりのうたまい）\n* 神道系および皇室系の神事において奏される、日本固有の古来からの歌舞である。\n\n### [謡物]（うたいもの）\n* 平安貴族の間に流行した歌唱楽曲群であり、催馬楽や朗詠などがこれに該当する。",
       "weight": null,
       "bm": null,
       "bd": null,
@@ -38,7 +39,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9hk6z4",
@@ -53,13 +55,14 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9lc5o0",
       "name": "管絃",
       "born": 900,
-      "desc": "**管絃**（かんげん）は、日本固有の宮廷音楽である[雅楽]において、舞をともなわない[器楽合奏]、およびそれを鑑賞する芸術形態を指す。複数の楽器による室内楽的な合奏形態であり、近代ヨーロッパにおける「[オーケストラ]」と同じ性格を持つことから、「世界最古のオーケストラ」とも称されている。\n\n## 主な特徴と編成\n\n### 楽器編成\n* 「三管両絃三鼓」を基本構成とする。\n* **管楽器**: 竜笛、篳篥、笙\n* **弦楽器**: 箏、琵琶\n* **打楽器**: 鉦鼓、太鼓、鞨鼓（うち鞨鼓はコンサートマスターの役割を担う）\n\n\n### 歴史的背景\n* 飛鳥時代から平安時代にかけて大陸や周辺国から流入した楽舞が、平安初期から中期にかけての楽制改革を経て日本化される中で体系化された。\n\n* 西洋クラシック音楽の時代よりも千年近く昔の日本にすでに存在していた点に大きな特徴がある。\n* 当初は舞をともなう舞楽の一部であったが、次第に舞を伴わない純粋な器楽演奏として独立・発展し、貴族たちの教養や御遊に欠かせないものとなっていった。",
+      "desc": "**管絃**（かんげん）は、日本固有の宮廷音楽である[雅楽]において、舞をともなわない[器楽合奏]、およびそれを鑑賞する芸術形態を指す。複数の楽器による室内楽的な合奏形態であり、近代ヨーロッパにおける「[オーケストラ]」と同じ性格を持つことから、「世界最古のオーケストラ」とも称されている。\n\n## 主な特徴と編成\n\n### 楽器編成\n* 「三管両絃三鼓」を基本構成とする。\n* **管楽器**: [竜笛]、[篳篥]、[笙]\n* **弦楽器**: [箏]、[琵琶]\n* **打楽器**: [鉦鼓]、[太鼓]、[鞨鼓]（うち鞨鼓はコンサートマスターの役割を担う）\n\n\n### 歴史的背景\n* 飛鳥時代から平安時代にかけて大陸や周辺国から流入した楽舞が、平安初期から中期にかけての楽制改革を経て日本化される中で体系化された。\n\n* 西洋クラシック音楽の時代よりも千年近く昔の日本にすでに存在していた点に大きな特徴がある。\n* 当初は舞をともなう舞楽の一部であったが、次第に舞を伴わない純粋な器楽演奏として独立・発展し、貴族たちの教養や御遊に欠かせないものとなっていった。",
       "weight": 50,
       "bm": null,
       "bd": null,
@@ -73,7 +76,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9ldizk",
@@ -93,7 +97,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9lf5ap",
@@ -113,7 +118,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9lg4kf",
@@ -133,7 +139,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9lidb4",
@@ -144,11 +151,17 @@
       "bm": null,
       "bd": null,
       "bp": null,
-      "aliases": [],
+      "aliases": [
+        {
+          "text": "Joruri",
+          "lang": "en"
+        }
+      ],
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "tbk007",
@@ -172,7 +185,8 @@
       "names": {
         "ja": "",
         "en": "Classic Music"
-      }
+      },
+      "originCountry": "イタリア"
     },
     {
       "id": "gmv9dbjdu",
@@ -187,7 +201,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9lmtip",
@@ -207,7 +222,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9dd3ci",
@@ -222,7 +238,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9gcxqm",
@@ -242,7 +259,8 @@
       "names": {
         "ja": "",
         "en": "Blues"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9jxgfv",
@@ -262,7 +280,8 @@
       "names": {
         "ja": "",
         "en": "Ragtime"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9jh6c3",
@@ -277,7 +296,8 @@
       "names": {
         "ja": "",
         "en": "Big Band"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9k6cpv",
@@ -292,7 +312,8 @@
       "names": {
         "ja": "",
         "en": "New Orleans Jazz"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk021",
@@ -316,7 +337,8 @@
       "names": {
         "ja": "",
         "en": "Noise"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9id0fj",
@@ -331,7 +353,8 @@
       "names": {
         "ja": "",
         "en": "Dixieland Jazz"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9k7nv6",
@@ -346,7 +369,8 @@
       "names": {
         "ja": "",
         "en": "Chicago Jazz"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9kelcz",
@@ -361,7 +385,8 @@
       "names": {
         "ja": "",
         "en": "Symphonic Jazz"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9ifkxi",
@@ -376,7 +401,8 @@
       "names": {
         "ja": "",
         "en": "Swing"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9n3umc",
@@ -391,7 +417,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvabt85b",
@@ -406,7 +433,8 @@
       "names": {
         "ja": "",
         "en": "Gypsy Jazz"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9kj2nu",
@@ -421,7 +449,8 @@
       "names": {
         "ja": "",
         "en": "Jump Blues"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9kkkqy",
@@ -436,7 +465,8 @@
       "names": {
         "ja": "",
         "en": "Progressive Jazz"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9khjca",
@@ -451,7 +481,8 @@
       "names": {
         "ja": "",
         "en": "Bebop"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9ghx0r",
@@ -466,7 +497,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9kl3ll",
@@ -481,7 +513,8 @@
       "names": {
         "ja": "",
         "en": "Cool Jazz"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvabjb6n",
@@ -496,7 +529,8 @@
       "names": {
         "ja": "",
         "en": "Modern Jazz"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9g9tvv",
@@ -507,11 +541,17 @@
       "bm": null,
       "bd": null,
       "bp": "x4",
-      "aliases": [],
+      "aliases": [
+        {
+          "text": "ロックンロール",
+          "lang": "ja"
+        }
+      ],
       "names": {
         "ja": "",
         "en": "Rock and Roll"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9gyxxu",
@@ -535,7 +575,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9eckdj",
@@ -550,7 +591,8 @@
       "names": {
         "ja": "",
         "en": "R&B"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9komm9",
@@ -565,7 +607,8 @@
       "names": {
         "ja": "",
         "en": "Soul Jazz"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9km95e",
@@ -580,7 +623,8 @@
       "names": {
         "ja": "",
         "en": "West Coast Jazz"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk026",
@@ -604,7 +648,8 @@
       "names": {
         "ja": "",
         "en": "Rock"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9kn8sx",
@@ -619,7 +664,8 @@
       "names": {
         "ja": "",
         "en": "Hard Bop"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9kruui",
@@ -634,7 +680,8 @@
       "names": {
         "ja": "",
         "en": "Modal Jazz"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9ii37b",
@@ -654,7 +701,8 @@
       "names": {
         "ja": "",
         "en": "Soul"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9kske2",
@@ -669,7 +717,8 @@
       "names": {
         "ja": "",
         "en": "Free Jazz"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvacqf32",
@@ -684,7 +733,8 @@
       "names": {
         "ja": "",
         "en": "Blues Rock"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9nend8",
@@ -699,7 +749,8 @@
       "names": {
         "ja": "",
         "en": "Funk"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvaaegrv",
@@ -714,7 +765,8 @@
       "names": {
         "ja": "",
         "en": "Hard Rock"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvasagkr",
@@ -729,7 +781,8 @@
       "names": {
         "ja": "",
         "en": "Psychedelic Rock"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk027",
@@ -744,7 +797,8 @@
       "names": {
         "ja": "",
         "en": "Salsa"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9jklwz",
@@ -759,7 +813,8 @@
       "names": {
         "ja": "",
         "en": "Heavy Metal"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9gvn96",
@@ -779,7 +834,8 @@
       "names": {
         "ja": "",
         "en": "Krautrock"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9fo7v1",
@@ -794,7 +850,8 @@
       "names": {
         "ja": "",
         "en": "Fusion"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9cfxyl",
@@ -809,7 +866,8 @@
       "names": {
         "ja": "",
         "en": "Progressive Rock"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9bwled",
@@ -829,7 +887,8 @@
       "names": {
         "ja": "",
         "en": "Chiptune"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk023",
@@ -844,7 +903,8 @@
       "names": {
         "ja": "",
         "en": "Power Pop"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9kz0fk",
@@ -859,7 +919,8 @@
       "names": {
         "ja": "",
         "en": "Smooth Jazz"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk036",
@@ -874,7 +935,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvaagzxe",
@@ -889,7 +951,8 @@
       "names": {
         "ja": "",
         "en": "Glam Rock"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9cf1pw",
@@ -921,7 +984,8 @@
       "names": {
         "ja": "",
         "en": "Hip Hop"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9cbias",
@@ -945,7 +1009,8 @@
       "names": {
         "ja": "",
         "en": "Disco"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvacsxdg",
@@ -960,7 +1025,8 @@
       "names": {
         "ja": "",
         "en": "Punk Rock"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9i3ou7",
@@ -975,7 +1041,8 @@
       "names": {
         "ja": "",
         "en": "Alternative Rock"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9dny20",
@@ -990,7 +1057,8 @@
       "names": {
         "ja": "",
         "en": "Synth Pop"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvarxqoj",
@@ -1005,7 +1073,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9dx4qn",
@@ -1020,7 +1089,8 @@
       "names": {
         "ja": "",
         "en": "Ambient"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9ego1k",
@@ -1035,7 +1105,8 @@
       "names": {
         "ja": "",
         "en": "Citypop"
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9ebxj3",
@@ -1050,7 +1121,8 @@
       "names": {
         "ja": "",
         "en": "Contemporary R&B"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9kwdt4",
@@ -1065,7 +1137,8 @@
       "names": {
         "ja": "",
         "en": "Acid Jazz"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9ku8u2",
@@ -1080,7 +1153,8 @@
       "names": {
         "ja": "",
         "en": "M-Base"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk038",
@@ -1095,7 +1169,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9d8rah",
@@ -1110,7 +1185,8 @@
       "names": {
         "ja": "",
         "en": "EBM"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk011",
@@ -1125,7 +1201,8 @@
       "names": {
         "ja": "",
         "en": "Electro"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9cazvg",
@@ -1149,7 +1226,8 @@
       "names": {
         "ja": "",
         "en": "Chicago House"
-      }
+      },
+      "originCountry": "アメリカ"
     },
     {
       "id": "tbk010",
@@ -1173,7 +1251,8 @@
       "names": {
         "ja": "",
         "en": "EDM"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk017",
@@ -1201,7 +1280,8 @@
       "names": {
         "ja": "",
         "en": "House"
-      }
+      },
+      "originCountry": "アメリカ"
     },
     {
       "id": "tbk003",
@@ -1216,7 +1296,8 @@
       "names": {
         "ja": "",
         "en": "Bass Music"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9h1rsq",
@@ -1230,13 +1311,14 @@
       "aliases": [
         {
           "text": "深箱打",
-          "lang": "ja"
+          "lang": "kan"
         }
       ],
       "names": {
         "ja": "",
         "en": "Deep House"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9dou4f",
@@ -1260,7 +1342,8 @@
       "names": {
         "ja": "",
         "en": "Detroit Techno"
-      }
+      },
+      "originCountry": "アメリカ"
     },
     {
       "id": "gmv9dmg1t",
@@ -1296,7 +1379,8 @@
       "names": {
         "ja": "",
         "en": "Garage House"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk015",
@@ -1311,7 +1395,8 @@
       "names": {
         "ja": "",
         "en": "Grunge"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvaqm0ls",
@@ -1326,7 +1411,8 @@
       "names": {
         "ja": "",
         "en": "Memphis Rap"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9df34q",
@@ -1341,7 +1427,8 @@
       "names": {
         "ja": "",
         "en": "Miami Bass"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9c2x3w",
@@ -1369,7 +1456,8 @@
       "names": {
         "ja": "",
         "en": "Techno"
-      }
+      },
+      "originCountry": "アメリカ"
     },
     {
       "id": "tbk024",
@@ -1384,7 +1472,8 @@
       "names": {
         "ja": "",
         "en": "Progressive Metal"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9d92gx",
@@ -1399,12 +1488,17 @@
         {
           "text": "熔箱打",
           "lang": "kan"
+        },
+        {
+          "text": "アシッド・ハウス",
+          "lang": "ja"
         }
       ],
       "names": {
         "ja": "",
         "en": "Acid House"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvadlkx6",
@@ -1419,7 +1513,8 @@
       "names": {
         "ja": "",
         "en": "Hard Dance"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9hfhnk",
@@ -1439,7 +1534,8 @@
       "names": {
         "ja": "",
         "en": "Italo House"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvapydbu",
@@ -1454,7 +1550,8 @@
       "names": {
         "ja": "",
         "en": "Jazz Rap"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9d8vqi",
@@ -1469,7 +1566,8 @@
       "names": {
         "ja": "",
         "en": "New Beat"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9imzlc",
@@ -1484,13 +1582,14 @@
       "names": {
         "ja": "",
         "en": "Shoegaze"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk035",
       "name": "Trance",
       "born": 1988,
-      "desc": "# Trance\n\n**Trance**（トランス）は、[EDM]に属する主要な電子音楽のサブジャンルの一つである。機械的な4つ打ちのビートを基調とし、急速なマイナー・アルペジオが重なり合って展開し続けながら緊張感を高めていく構造を特徴とする。その全体像がリスナーを「トランス状態（陶酔的で催眠的な状態）」に誘うことからその名が付けられている。\n\n## 主な特徴とサウンド\n\n* **リズムとテンポ**\n* 130〜150BPMの速いテンポを特徴とし、[TR-909]マシンによるドラムサウンドなどがしばしば関連付けられる。\n\n\n\n\n* **構成と音楽性**\n* 疾走感のあるテンポと、うねるようなシンセサイザーのフレーズの反復によって、ダンスフロアにいる人々の脳内に幻覚や催眠のような感覚を喚起する。\n\n\n\n\n\n## 歴史的背景と源流\n\n* **起源とルーツ**\n* 正確な起源は定かではないが、エレクトロニック・ボディ・ミュージック（[EBM]、特にニュー・ビート）や[Techno]、[Acid House]などを源流として発展した。\n\n\n* また、[Electro Disco]や[Progressive Electronics]などもインスピレーション源として挙げられている。\n\n\n\n\n* **周辺ジャンルとの関係**\n* [Electro House]などのジャンルとは、お互いに影響を受けながら発達してきた経緯を持つ。",
+      "desc": "# Trance\n\n**Trance**（トランス）は、[EDM]に属する主要な電子音楽のサブジャンルの一つである。機械的な4つ打ちのビートを基調とし、急速なマイナー・アルペジオが重なり合って展開し続けながら緊張感を高めていく構造を特徴とする。その全体像がリスナーを「トランス状態（陶酔的で催眠的な状態）」に誘うことからその名が付けられている。\n\n## 主な特徴とサウンド\n\n* **リズムとテンポ**\n* 130〜150BPMの速いテンポを特徴とし、[TR-909](/item/TR-909)マシンによるドラムサウンドなどがしばしば関連付けられる。\n\n\n\n\n* **構成と音楽性**\n* 疾走感のあるテンポと、うねるようなシンセサイザーのフレーズの反復によって、ダンスフロアにいる人々の脳内に幻覚や催眠のような感覚を喚起する。\n\n\n\n\n\n## 歴史的背景と源流\n\n* **起源とルーツ**\n* 正確な起源は定かではないが、エレクトロニック・ボディ・ミュージック（[EBM]、特にニュー・ビート）や[Techno]、[Acid House]などを源流として発展した。\n\n\n* また、[Electro Disco]や[Progressive Electronics]などもインスピレーション源として挙げられている。\n\n\n\n\n* **周辺ジャンルとの関係**\n* [Electro House]などのジャンルとは、お互いに影響を受けながら発達してきた経緯を持つ。",
       "weight": null,
       "bm": null,
       "bd": null,
@@ -1504,7 +1603,8 @@
       "names": {
         "ja": "",
         "en": "Trance"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk002",
@@ -1519,7 +1619,8 @@
       "names": {
         "ja": "",
         "en": "Baile Funk"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9cnfaz",
@@ -1534,7 +1635,8 @@
       "names": {
         "ja": "",
         "en": "Breakbeat Hardcore"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk016",
@@ -1554,7 +1656,8 @@
       "names": {
         "ja": "",
         "en": "Hardcore Techno"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9clhff",
@@ -1574,7 +1677,8 @@
       "names": {
         "ja": "",
         "en": "Jungle"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk006",
@@ -1589,7 +1693,8 @@
       "names": {
         "ja": "",
         "en": "Breakbeat"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9cwfaq",
@@ -1604,13 +1709,14 @@
       "names": {
         "ja": "",
         "en": "Electronica"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9cxx9n",
       "name": "Gabber",
       "born": 1990,
-      "desc": "",
+      "desc": "# Gabber\n\n**Gabber**（ガバ、あるいはGabba）は、[Hardcore Techno]の主要なサブジャンルの一つであり、速いテンポと過剰な歪みを伴う重厚なキックサウンドを特徴とする電子音楽のスタイルである。[Techno]を源流とし、1990年代初頭以降にヨーロッパのクラブおよびレイヴシーンを中心に発展を遂げた。\n\n## 主な特徴とサウンドデザイン\n\n* **リズムとテンポ**\n* テンポは多くの場合160〜220BPMの範囲に及び、エネルギッシュかつ疾走感のある4つ打ちのリズムを基調とする。\n\n\n\n\n* **キックと音響**\n* ディストーション（歪み）を強くかけた特徴的なキックドラム（バスドラム）が際立ち、キックの低音域そのものがベースラインの役割を担う重厚な音色が核となる。\n\n\n\n\n\n## 歴史的背景と展開\n\nヨーロッパに波及した[Detroit Techno]や[Acid House]などの潮流が各地の地域性と結びつく中、1990年前後よりテクノの高速化・先鋭化を志向する前衛的な動きが台頭した。オランダのロッテルダムをはじめとするクラブ・レイヴシーンやレーベル（Rotterdam RecordsやThunderdomeなどの文脈、Speedy JやPaul Elstak、Euromastersらに連なる動き、あるいはドイツ・ベルギー・米国・豪州などの関連シーン）の相互作用を通じて様式が形作られていった。\n\nその後、時代や地域ごとの変遷を経て多様なサブジャンル・派生スタイルへと分化・拡張していった。\n\n* **[Early Hardcore]**: 初期のガバやオールドスクール・クラシックスに連なる様式で、比較的短いブレイクやシンプルなメロディ、170〜190BPM前後のテンポなどを特徴とする。\n\n\n* **[Nu-Style Gabber]**: 1990年代末期以降に登場したスタイルであり、テンポを150〜180BPM前後へ落として踊りやすさ・実用性を高める一方、より深く硬質なキックや[SuperSaw]のメロディ、ブレイクダウンなどを取り入れた。\n\n\n* **[Mainstream Hardcore]**: 2000年代〜2010年代にかけて主流となった流れであり、SuperSawを用いた壮大なメロディや抜きのよいアタック感を持つキック、長めのブレイクなどを特徴とする。\n\n\n* **[Uptempo Hardcore]**: 190〜250BPM程度の高速テンポや単調かつ強烈なキック、スクリーチなどを前面に出した現代の主要な潮流の一つである。\n\n\n* **その他の派生・関連領域**: さらなる高速化を突き詰める[Speedcore]や[Terrorcore]・[Splittercore]・[Extratone]、無機質で実験的な[Industrial Hardcore]や[Doomcore]・[Darkcore]、ドラムンベースと融合した[Crossbreed]、さらには[J-core(広義)]やナードコア・[Jaycore]などとも多角的に交差し続けている。",
       "weight": null,
       "bm": null,
       "bd": null,
@@ -1628,7 +1734,8 @@
       "names": {
         "ja": "",
         "en": "Gabber"
-      }
+      },
+      "originCountry": "オランダ"
     },
     {
       "id": "gmv9dqd09",
@@ -1643,7 +1750,8 @@
       "names": {
         "ja": "",
         "en": "Oldskool Happy Hardcore"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9e0yz7",
@@ -1663,7 +1771,8 @@
       "names": {
         "ja": "",
         "en": "J-CORE"
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9fndyt",
@@ -1678,7 +1787,8 @@
       "names": {
         "ja": "",
         "en": "J-POP"
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9c6hcs",
@@ -1702,7 +1812,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9e2bfj",
@@ -1726,7 +1837,8 @@
       "names": {
         "ja": "",
         "en": "UK Garage"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk037",
@@ -1741,7 +1853,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk005",
@@ -1756,7 +1869,8 @@
       "names": {
         "ja": "",
         "en": "Braindance"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9m0ki6",
@@ -1771,7 +1885,8 @@
       "names": {
         "ja": "",
         "en": "Progressive House"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9mkc5x",
@@ -1791,7 +1906,8 @@
       "names": {
         "ja": "",
         "en": "Trap"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9hzpz2",
@@ -1806,7 +1922,8 @@
       "names": {
         "ja": "",
         "en": "Baltimore Club"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvawh3gx",
@@ -1821,7 +1938,8 @@
       "names": {
         "ja": "",
         "en": "Ghetto House"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9jnizw",
@@ -1832,11 +1950,17 @@
       "bm": null,
       "bd": null,
       "bp": "x2",
-      "aliases": [],
+      "aliases": [
+        {
+          "text": "ゴアトランス",
+          "lang": "ja"
+        }
+      ],
       "names": {
         "ja": "",
         "en": "Goa Trance"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9i5xb3",
@@ -1851,7 +1975,8 @@
       "names": {
         "ja": "",
         "en": "Hard House"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvadltfv",
@@ -1866,7 +1991,8 @@
       "names": {
         "ja": "",
         "en": "Hard Trance"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk018",
@@ -1881,7 +2007,8 @@
       "names": {
         "ja": "",
         "en": "IDM"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9kx2oh",
@@ -1896,7 +2023,8 @@
       "names": {
         "ja": "",
         "en": "Neo Soul"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9m05mm",
@@ -1911,7 +2039,8 @@
       "names": {
         "ja": "",
         "en": "Progressive Trance"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9jxmys",
@@ -1926,7 +2055,8 @@
       "names": {
         "ja": "",
         "en": "Speedcore"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk033",
@@ -1941,7 +2071,8 @@
       "names": {
         "ja": "",
         "en": "Stoner Rock"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9iasvk",
@@ -1956,7 +2087,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "tbk001",
@@ -1976,7 +2108,8 @@
       "names": {
         "ja": "",
         "en": "Atmospheric Drum & Bass"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9cjprw",
@@ -2004,7 +2137,8 @@
       "names": {
         "ja": "",
         "en": "Drum & Bass"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9i9don",
@@ -2019,7 +2153,8 @@
       "names": {
         "ja": "",
         "en": "Glitch"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9d3r55",
@@ -2039,7 +2174,8 @@
       "names": {
         "ja": "",
         "en": "Breakcore"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvav1jn0",
@@ -2054,11 +2190,12 @@
       "names": {
         "ja": "",
         "en": "Hardstep"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9m30ue",
-      "name": "Psychedelic Trance",
+      "name": "Psytrance",
       "born": 1995,
       "desc": "",
       "weight": null,
@@ -2067,7 +2204,7 @@
       "bp": "x1",
       "aliases": [
         {
-          "text": "Psytrance",
+          "text": "Psychedelic Trance",
           "lang": "en"
         },
         {
@@ -2082,7 +2219,8 @@
       "names": {
         "ja": "",
         "en": "Psychedelic Trance"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9hrm35",
@@ -2093,11 +2231,17 @@
       "bm": null,
       "bd": null,
       "bp": "x3",
-      "aliases": [],
+      "aliases": [
+        {
+          "text": "テック・ハウス",
+          "lang": "ja"
+        }
+      ],
       "names": {
         "ja": "",
         "en": "Tech House"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvaapm0p",
@@ -2112,7 +2256,8 @@
       "names": {
         "ja": "",
         "en": "Juke"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk028",
@@ -2127,7 +2272,8 @@
       "names": {
         "ja": "",
         "en": "Schranz"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9n9lf9",
@@ -2142,7 +2288,8 @@
       "names": {
         "ja": "",
         "en": "Uplifting Trance"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk013",
@@ -2157,7 +2304,8 @@
       "names": {
         "ja": "",
         "en": "Footwork"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvadkdle",
@@ -2172,7 +2320,8 @@
       "names": {
         "ja": "",
         "en": "Hardstyle"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9hwfm0",
@@ -2187,7 +2336,8 @@
       "names": {
         "ja": "",
         "en": "Jersey Club"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvarizol",
@@ -2202,7 +2352,8 @@
       "names": {
         "ja": "",
         "en": "Microhouse"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvat842x",
@@ -2217,7 +2368,8 @@
       "names": {
         "ja": "",
         "en": "Neurofunk"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9fpgv8",
@@ -2232,7 +2384,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9csp8a",
@@ -2264,7 +2417,8 @@
       "names": {
         "ja": "",
         "en": "2-step Garage"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk012",
@@ -2279,7 +2433,8 @@
       "names": {
         "ja": "",
         "en": "Extratone"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvaro2kc",
@@ -2294,7 +2449,8 @@
       "names": {
         "ja": "",
         "en": "Flashcore"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk004",
@@ -2309,7 +2465,8 @@
       "names": {
         "ja": "",
         "en": "Bitpop"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9fjwq6",
@@ -2329,7 +2486,8 @@
       "names": {
         "ja": "",
         "en": "Funkot"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9hiit5",
@@ -2344,7 +2502,8 @@
       "names": {
         "ja": "",
         "en": "Liquid Drum & Bass"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9cuwte",
@@ -2368,7 +2527,8 @@
       "names": {
         "ja": "",
         "en": "Brostep"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9cr4je",
@@ -2392,7 +2552,8 @@
       "names": {
         "ja": "",
         "en": "Dubstep"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9cvi63",
@@ -2412,7 +2573,8 @@
       "names": {
         "ja": "",
         "en": "Electro House"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9ej0lz",
@@ -2427,7 +2589,8 @@
       "names": {
         "ja": "",
         "en": "French House"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9jyc8b",
@@ -2447,7 +2610,8 @@
       "names": {
         "ja": "",
         "en": "Nightcore"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvavbluj",
@@ -2467,7 +2631,8 @@
       "names": {
         "ja": "",
         "en": "Bassline"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9bucf9",
@@ -2482,7 +2647,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9h7xip",
@@ -2497,7 +2663,8 @@
       "names": {
         "ja": "",
         "en": "Chipbreak"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk009",
@@ -2512,7 +2679,8 @@
       "names": {
         "ja": "",
         "en": "Djent"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9nze4q",
@@ -2527,7 +2695,8 @@
       "names": {
         "ja": "",
         "en": "Frutiger Aero"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk029",
@@ -2542,7 +2711,8 @@
       "names": {
         "ja": "",
         "en": "Shangaan Electro"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk034",
@@ -2557,13 +2727,14 @@
       "names": {
         "ja": "",
         "en": "Synthwave"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9dtjl4",
-      "name": "英式激核",
+      "name": "UK Hardcore",
       "born": 2005,
-      "desc": "**UK Hardcore**（ユーケー・ハードコア）は、[Hardcore Techno]の主要なサブジャンルの一つであり、[Happy Hardcore]を源流として発展した。他のハードコアテクノの諸ジャンルと比較して、メロディックさやエモさ、哀愁が強く強調されており、親しみやすくクリーンなサウンドを特徴とする。\n\n## 主な特徴\n\n### **テンポとリズム**\n* テンポは概ね170〜175BPMの範囲で統一されており、4つ打ちのビートを基調とする。\n* 2拍目と4拍目を強調するスネアドラムが多用される。\n\n### **サウンドデザイン**\n* 重厚で際立ったベースラインや、高揚感あふれるシンセ・リードが楽曲を牽引する。\n* 2000年代後半以降の楽曲では、当時の世界的なエレクトロの流行を背景に、音圧を極限まで高める圧縮手法や、力強く歪んだキック、オフビートで繰り返されるリバースベースなどが取り入れられた。\n\n\n\n## 歴史的背景と展開\n\n1990年代初頭の[Breakbeat Hardcore]や[Happy Hardcore]にルーツを持ち、2005年前後にかけて現在の「UK Hardcore」と呼ばれる重厚で迫力のあるスタイルへと変貌を遂げた。この時期にはCDJの普及に伴うDJ人口の増加もあり、現場での使いやすさを考慮したBPMの統一が進んだ。\n\nまた、近年の系譜や派生スタイルとして、以下のような多様なサブジャンルとのクロスオーバーを見せている。\n\n* **[Futurecore]**: [Future Bass]の陶酔的なシンセサウンドやボーカルチョップ、ハーフビートの要素をUK Hardcoreのスピード感やベースラインと融合させたスタイル。\n* **[Power Stomp]**: 際立った踏み込むようなキックや、ハードスタイルから取り入れられたリバースベース、不協和音的なノイジーなリフを特徴とするエネルギッシュなスタイル。",
+      "desc": "**UK Hardcore**（ユーケー・ハードコア）は、[Hardcore Techno]の主要なサブジャンルの一つであり、[Oldskool Happy Hardcore]を源流として発展した。他のハードコアテクノの諸ジャンルと比較して、メロディックさやエモさ、哀愁が強く強調されており、親しみやすくクリーンなサウンドを特徴とする。\n\n## 主な特徴\n\n### **テンポとリズム**\n* テンポは概ね170〜175BPMの範囲で統一されており、4つ打ちのビートを基調とする。\n* 2拍目と4拍目を強調するスネアドラムが多用される。\n\n### **サウンドデザイン**\n* 重厚で際立ったベースラインや、高揚感あふれるシンセ・リードが楽曲を牽引する。\n* 2000年代後半以降の楽曲では、当時の世界的なエレクトロの流行を背景に、音圧を極限まで高める圧縮手法や、力強く歪んだキック、オフビートで繰り返されるリバースベースなどが取り入れられた。\n\n\n\n## 歴史的背景と展開\n\n1990年代初頭の[Breakbeat Hardcore]や[Oldskool Happy Hardcore]にルーツを持ち、2005年前後にかけて現在の「UK Hardcore」と呼ばれる重厚で迫力のあるスタイルへと変貌を遂げた。この時期にはCDJの普及に伴うDJ人口の増加もあり、現場での使いやすさを考慮したBPMの統一が進んだ。\n\nまた、近年の系譜や派生スタイルとして、以下のような多様なサブジャンルとのクロスオーバーを見せている。\n\n* **[Futurecore]**: [Future Bass]の陶酔的なシンセサウンドやボーカルチョップ、ハーフビートの要素をUK Hardcoreのスピード感やベースラインと融合させたスタイル。\n* **[Power Stomp]**: 際立った踏み込むようなキックや、ハードスタイルから取り入れられたリバースベース、不協和音的なノイジーなリフを特徴とするエネルギッシュなスタイル。",
       "weight": null,
       "bm": null,
       "bd": null,
@@ -2578,14 +2749,15 @@
           "lang": "en"
         },
         {
-          "text": "UK Hardcore",
-          "lang": "en"
+          "text": "英式激核",
+          "lang": "kan"
         }
       ],
       "names": {
         "ja": "",
-        "en": ""
-      }
+        "en": "UK Hardcore"
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9ighli",
@@ -2605,7 +2777,8 @@
       "names": {
         "ja": "",
         "en": "Lolicore"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk039",
@@ -2620,7 +2793,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9fr898",
@@ -2635,7 +2809,8 @@
       "names": {
         "ja": "",
         "en": "Chillwave"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvanxma7",
@@ -2650,7 +2825,8 @@
       "names": {
         "ja": "",
         "en": "Dungeon Rap"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9o3pas",
@@ -2670,7 +2846,8 @@
       "names": {
         "ja": "",
         "en": "Jaycore"
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "tbk032",
@@ -2685,7 +2862,8 @@
       "names": {
         "ja": "",
         "en": "Singeli"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9d28y0",
@@ -2705,7 +2883,8 @@
       "names": {
         "ja": "",
         "en": "Vaporwave"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvadhkb6",
@@ -2720,7 +2899,8 @@
       "names": {
         "ja": "",
         "en": "Utopian Virtual"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9nbr04",
@@ -2735,7 +2915,8 @@
       "names": {
         "ja": "",
         "en": "Big Room House"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk014",
@@ -2750,7 +2931,8 @@
       "names": {
         "ja": "",
         "en": "GORGE"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvaozy90",
@@ -2765,7 +2947,8 @@
       "names": {
         "ja": "",
         "en": "Mallsoft"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvameusb",
@@ -2780,7 +2963,8 @@
       "names": {
         "ja": "",
         "en": "Phonk"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9hnpg8",
@@ -2804,7 +2988,8 @@
       "names": {
         "ja": "",
         "en": "Riddim"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk031",
@@ -2819,7 +3004,8 @@
       "names": {
         "ja": "",
         "en": "Signalwave"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9dhp61",
@@ -2843,7 +3029,8 @@
       "names": {
         "ja": "",
         "en": "Future Bass"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9ef0mn",
@@ -2858,7 +3045,8 @@
       "names": {
         "ja": "",
         "en": "Future Funk"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9jiacc",
@@ -2873,7 +3061,8 @@
       "names": {
         "ja": "",
         "en": "Lo-fi Hip Hop"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9fln2l",
@@ -2888,12 +3077,17 @@
         {
           "text": "可愛未来低基",
           "lang": "kan"
+        },
+        {
+          "text": "カワイイ・フューチャーベース",
+          "lang": "ja"
         }
       ],
       "names": {
         "ja": "",
         "en": "Kawaii Future Bass"
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9gt56y",
@@ -2913,7 +3107,8 @@
       "names": {
         "ja": "",
         "en": "Futurecore"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvap8snf",
@@ -2933,7 +3128,8 @@
       "names": {
         "ja": "",
         "en": "Colour Bass"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvamb12j",
@@ -2948,7 +3144,8 @@
       "names": {
         "ja": "",
         "en": "Digicore"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvao5pbb",
@@ -2963,7 +3160,8 @@
       "names": {
         "ja": "",
         "en": "Drift Phonk"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvantw2f",
@@ -2978,7 +3176,8 @@
       "names": {
         "ja": "",
         "en": "Rare Phonk"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk030",
@@ -2993,7 +3192,8 @@
       "names": {
         "ja": "",
         "en": "Sigilkore"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk008",
@@ -3008,7 +3208,8 @@
       "names": {
         "ja": "",
         "en": "Depressive Breakcore"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvaav2sh",
@@ -3023,7 +3224,8 @@
       "names": {
         "ja": "",
         "en": "Footcore"
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9furss",
@@ -3038,7 +3240,8 @@
       "names": {
         "ja": "",
         "en": "Hyperpop"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9dkn4x",
@@ -3062,7 +3265,8 @@
       "names": {
         "ja": "",
         "en": "Hyperflip"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk020",
@@ -3077,7 +3281,8 @@
       "names": {
         "ja": "",
         "en": "Laptop Twee"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk022",
@@ -3092,7 +3297,8 @@
       "names": {
         "ja": "",
         "en": "Orbcore"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "tbk025",
@@ -3107,7 +3313,8 @@
       "names": {
         "ja": "",
         "en": "Pure MIDI"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9he435",
@@ -3122,7 +3329,8 @@
       "names": {
         "ja": "",
         "en": "#jesusclub"
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9iss6t",
@@ -3137,7 +3345,8 @@
       "names": {
         "ja": "",
         "en": "Botanica"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9bup7y",
@@ -3152,7 +3361,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9by3y3",
@@ -3167,7 +3377,8 @@
       "names": {
         "ja": "",
         "en": "VRC6"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9c9c50",
@@ -3187,7 +3398,8 @@
       "names": {
         "ja": "",
         "en": "Core"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9cppz0",
@@ -3202,7 +3414,8 @@
       "names": {
         "ja": "",
         "en": "Ealry Jazz"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9ct5c2",
@@ -3226,7 +3439,8 @@
       "names": {
         "ja": "",
         "en": "Classic Dubstep"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9cu84b",
@@ -3246,7 +3460,8 @@
       "names": {
         "ja": "",
         "en": "Dub House"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9dhdrm",
@@ -3266,7 +3481,8 @@
       "names": {
         "ja": "",
         "en": "Experimental Music"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9dn0wp",
@@ -3286,7 +3502,8 @@
       "names": {
         "ja": "",
         "en": "Italo Disco"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9gkb6r",
@@ -3301,7 +3518,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9gla9e",
@@ -3316,7 +3534,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9gnorf",
@@ -3331,7 +3550,8 @@
       "names": {
         "ja": "",
         "en": "Minimal Music"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9h4so1",
@@ -3346,7 +3566,8 @@
       "names": {
         "ja": "",
         "en": "New age"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9hp3mg",
@@ -3361,7 +3582,8 @@
       "names": {
         "ja": "",
         "en": "Euro Dance"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9hv8l4",
@@ -3376,7 +3598,8 @@
       "names": {
         "ja": "",
         "en": "Bossanova"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9i7hnx",
@@ -3391,7 +3614,8 @@
       "names": {
         "ja": "",
         "en": "Hyperglitch"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9iep3a",
@@ -3406,7 +3630,8 @@
       "names": {
         "ja": "",
         "en": "Hi-Tech Fullon"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9ihfl2",
@@ -3421,7 +3646,8 @@
       "names": {
         "ja": "",
         "en": "Hi-tech"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9iifha",
@@ -3436,7 +3662,8 @@
       "names": {
         "ja": "",
         "en": "Minimal Techno"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9iketz",
@@ -3451,7 +3678,8 @@
       "names": {
         "ja": "",
         "en": "Samba"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9ioazj",
@@ -3466,7 +3694,8 @@
       "names": {
         "ja": "",
         "en": "Jazzy Hiphop"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9jgpks",
@@ -3481,7 +3710,8 @@
       "names": {
         "ja": "",
         "en": "Funkot Jadul"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9jk8kb",
@@ -3496,7 +3726,8 @@
       "names": {
         "ja": "",
         "en": "Glitch pop"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9jqi2s",
@@ -3511,7 +3742,8 @@
       "names": {
         "ja": "",
         "en": "Proto-Trance"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9juir0",
@@ -3526,7 +3758,8 @@
       "names": {
         "ja": "",
         "en": "Full On"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9jykez",
@@ -3546,7 +3779,8 @@
       "names": {
         "ja": "",
         "en": "futureflip"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9jytzg",
@@ -3561,7 +3795,8 @@
       "names": {
         "ja": "",
         "en": "FAVELA BASS"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9jz0nu",
@@ -3576,7 +3811,8 @@
       "names": {
         "ja": "",
         "en": "HyperBotanica"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9kve29",
@@ -3591,7 +3827,8 @@
       "names": {
         "ja": "",
         "en": "Large Ensemble"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9kxtxt",
@@ -3606,7 +3843,8 @@
       "names": {
         "ja": "",
         "en": "Comtemporary Jazz"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9l6mzc",
@@ -3621,7 +3859,8 @@
       "names": {
         "ja": "",
         "en": "Latin Music"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9lkxu7",
@@ -3641,7 +3880,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmv9m7ibq",
@@ -3656,7 +3896,8 @@
       "names": {
         "ja": "",
         "en": "Progressive Electronics"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9mr3d2",
@@ -3680,7 +3921,8 @@
       "names": {
         "ja": "",
         "en": "UK Dubstep"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9n5xd8",
@@ -3695,7 +3937,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmv9ngsu2",
@@ -3710,7 +3953,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmva80ayy",
@@ -3725,7 +3969,8 @@
       "names": {
         "ja": "",
         "en": "Glitch Hop"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmva9rtqd",
@@ -3740,7 +3985,8 @@
       "names": {
         "ja": "",
         "en": "Nintendo DS"
-      }
+      },
+      "originCountry": "日本"
     },
     {
       "id": "gmvaac7ez",
@@ -3755,7 +4001,8 @@
       "names": {
         "ja": "",
         "en": "Electro Pop"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvaajsov",
@@ -3770,7 +4017,8 @@
       "names": {
         "ja": "",
         "en": "Celtic Music"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvaalyki",
@@ -3785,7 +4033,8 @@
       "names": {
         "ja": "",
         "en": "Electro Swing"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvaaxgnt",
@@ -3805,7 +4054,8 @@
       "names": {
         "ja": "",
         "en": "Cantata"
-      }
+      },
+      "originCountry": "イタリア"
     },
     {
       "id": "gmvab1dfl",
@@ -3820,7 +4070,8 @@
       "names": {
         "ja": "",
         "en": "Downtempo"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvacb6xq",
@@ -3835,7 +4086,8 @@
       "names": {
         "ja": "",
         "en": "Hypnagogic Pop"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvacw9ql",
@@ -3850,7 +4102,8 @@
       "names": {
         "ja": "",
         "en": "Jerk"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvad0gbn",
@@ -3865,7 +4118,8 @@
       "names": {
         "ja": "",
         "en": "Hi-NRG/EuroBeat"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvad30pv",
@@ -3880,7 +4134,8 @@
       "names": {
         "ja": "",
         "en": "Euro Disco"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvad5f9o",
@@ -3895,7 +4150,8 @@
       "names": {
         "ja": "",
         "en": "Neo-Acoustic"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvad8uo3",
@@ -3910,7 +4166,8 @@
       "names": {
         "ja": "",
         "en": "K-pop"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvardxee",
@@ -3925,7 +4182,8 @@
       "names": {
         "ja": "",
         "en": "Drill'n'Bass"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvas2i5f",
@@ -3940,7 +4198,8 @@
       "names": {
         "ja": "",
         "en": "Future pop"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvas6pqb",
@@ -3955,7 +4214,8 @@
       "names": {
         "ja": "",
         "en": "Hardcore hiphop"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvasnswc",
@@ -3970,7 +4230,8 @@
       "names": {
         "ja": "",
         "en": "Electro Funk"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmvat1afm",
@@ -3990,7 +4251,8 @@
       "names": {
         "ja": "",
         "en": "Reggaeton"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmwj8dzt7",
@@ -4014,7 +4276,8 @@
       "names": {
         "ja": "",
         "en": "Melodic Dubstep"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmwjamwps",
@@ -4029,7 +4292,8 @@
       "names": {
         "ja": "",
         "en": "DTM"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmwjbvpqe",
@@ -4044,7 +4308,8 @@
       "names": {
         "ja": "",
         "en": "Plunderphonics"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmwkc67fj",
@@ -4059,7 +4324,8 @@
       "names": {
         "ja": "",
         "en": "Power Stomp"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmwkmt8g2",
@@ -4074,7 +4340,8 @@
       "names": {
         "ja": "",
         "en": "Bit Music"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmwn2gbp7",
@@ -4089,7 +4356,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmwn3v3fb",
@@ -4113,7 +4381,8 @@
       "names": {
         "ja": "",
         "en": ""
-      }
+      },
+      "originCountry": "イタリア"
     },
     {
       "id": "gmwn6j0yu",
@@ -4128,7 +4397,8 @@
       "names": {
         "ja": "",
         "en": "Trancecore"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmwn6w9ri",
@@ -4143,7 +4413,8 @@
       "names": {
         "ja": "",
         "en": "Bleep"
-      }
+      },
+      "originCountry": "イギリス"
     },
     {
       "id": "gmwn7l1f0",
@@ -4158,17 +4429,22 @@
       "names": {
         "ja": "",
         "en": "Hardcore Rave"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmwnagpdw",
       "name": "Makina",
       "born": 2000,
-      "desc": "# 概要\n**マキナ**(**Mákina**)とは、スペイン発祥の[テクノ]・ミュージックのサブジャンルである。[英式激核]と同様に、[バウンシー・テクノ]や[Hard Trance]の要素を取り入れており、[ユーロダンス]からの影響も存在する。また、テンポの範囲がBPM150から180となっている。\n\nDJのミックススタイルとして産声を上げたこのジャンルは、多様なジャンルと融合を重ね、現在の様なハードコアを主体としたレイブミュージックに成長した。音色や構成は[Oldskool Happy Hardcore]と近いものがあるが、[German Trance]から影響を受けた物が多く、哀愁を感じさせる旋律のトラックが大部分を占めている。\n\n代表的なDJ/アーティストは、Pastis&Buenri、Xavi BCN、DJ Ruboy、DJ Konik、Xavi Metralla、Frank Diaz、Jordi Roure、Gerard Requena、DJ Pildo、Ricardo F、DJ K-rlos、Skudero、Oscar Elemento など。 代表的なレーベルは、BIT MUSIC、Up Tempo、ADN Sound、NOX Records、Al-khemie Records など（Up Tempo、ADN Sound は既にレーベル活動を中止している）。日本では主に M-Project や DJ DEPATH がマキナの普及に努めている。\n\n# 歴史\n## 1990年代初頭: 興り\nスペインの[Dance Music]は、1988年に[Acid House]の隆盛と共に発展した。マキナはその潮流から生まれ、1990年代初頭のスペインバレンシアが発祥となる。また、[バカラオ]([bakalao])と呼ばれる、バレンシアのナイトクラブで親しまれていた他ジャンルも由来の一つとされる\n\n## 1990年代中期: ブレイクスルーと成功\nジャンルが世に広まったのは、1991年にスペインのプロデューサー、チモ・バヨのシングル「Así me gusta a mí」がリリースされたことに起因する。この楽曲はヨーロッパ全土で聞かれ、それに伴いマキナ自体の認知にも貢献した。さらに、1995年から1997年にはさらにスペイン内での認知度を広げたスペイン圏内のシングルチャートでは多数の楽曲が1位を取ることとなり、特にスペインのマキナ・グループであるEX-3は、前述の1位を取った楽曲の内「Extres」と「Ex-P-Cial」の2曲を発表している。アメリカで最も認知されたマキナとされている楽曲はNewtonの「Streamline」であり、2006年のペプシコーラのテレビCMにも起用された。\n\n1990年代から現在に至るまで、ノース・イースト・イングランド やスコットランドのレイブシーンにおいて、マキナは定番ジャンルとして扱われている。著名な音楽スポット、特にナイトクラブThe New Monkeyの閉店に伴い、現在は縮小傾向かつ[スカウス・ハウス]にその人気を譲ったものの、ニューカッスル・ユナイテッドFCやサンダーランドAFCが遠征試合を行う際にバス内で流すなど、文化的な遺産として強く根付いている。",
+      "desc": "# 概要\n**マキナ**(**Mákina**)とは、スペイン発祥の[テクノ]・ミュージックのサブジャンルである。[UK Hardcore]と同様に、[Bouncy techno]や[Hard Trance]の要素を取り入れており、[ユーロダンス]からの影響も存在する。また、テンポの範囲がBPM150から180となっている。\n\nDJのミックススタイルとして産声を上げたこのジャンルは、多様なジャンルと融合を重ね、現在の様なハードコアを主体としたレイブミュージックに成長した。音色や構成は[Oldskool Happy Hardcore]と近いものがあるが、[German Trance]から影響を受けた物が多く、哀愁を感じさせる旋律のトラックが大部分を占めている。\n\n代表的なDJ/アーティストは、Pastis&Buenri、Xavi BCN、DJ Ruboy、DJ Konik、Xavi Metralla、Frank Diaz、Jordi Roure、Gerard Requena、DJ Pildo、Ricardo F、DJ K-rlos、Skudero、Oscar Elemento など。 代表的なレーベルは、BIT MUSIC、Up Tempo、ADN Sound、NOX Records、Al-khemie Records など（Up Tempo、ADN Sound は既にレーベル活動を中止している）。日本では主に M-Project や DJ DEPATH がマキナの普及に努めている。\n\n# 歴史\n## 1990年代初頭: 興り\nスペインの[Dance Music]は、1988年に[Acid House]の隆盛と共に発展した。マキナはその潮流から生まれ、1990年代初頭のスペインバレンシアが発祥となる。また、[バカラオ]([bakalao])と呼ばれる、バレンシアのナイトクラブで親しまれていた他ジャンルも由来の一つとされる\n\n## 1990年代中期: ブレイクスルーと成功\nジャンルが世に広まったのは、1991年にスペインのプロデューサー、チモ・バヨのシングル「Así me gusta a mí」がリリースされたことに起因する。この楽曲はヨーロッパ全土で聞かれ、それに伴いマキナ自体の認知にも貢献した。さらに、1995年から1997年にはさらにスペイン内での認知度を広げたスペイン圏内のシングルチャートでは多数の楽曲が1位を取ることとなり、特にスペインのマキナ・グループであるEX-3は、前述の1位を取った楽曲の内「Extres」と「Ex-P-Cial」の2曲を発表している。アメリカで最も認知されたマキナとされている楽曲はNewtonの「Streamline」であり、2006年のペプシコーラのテレビCMにも起用された。\n\n1990年代から現在に至るまで、ノース・イースト・イングランド やスコットランドのレイブシーンにおいて、マキナは定番ジャンルとして扱われている。著名な音楽スポット、特にナイトクラブThe New Monkeyの閉店に伴い、現在は縮小傾向かつ[スカウス・ハウス]にその人気を譲ったものの、ニューカッスル・ユナイテッドFCやサンダーランドAFCが遠征試合を行う際にバス内で流すなど、文化的な遺産として強く根付いている。",
       "aliases": [
         {
           "text": "Mákina",
           "lang": "en"
+        },
+        {
+          "text": "マキナ",
+          "lang": "ja"
         }
       ],
       "weight": null,
@@ -4178,7 +4454,8 @@
       "names": {
         "ja": "",
         "en": "Makina"
-      }
+      },
+      "originCountry": "スペイン"
     },
     {
       "id": "gmwncs61x",
@@ -4193,7 +4470,8 @@
       "names": {
         "ja": "",
         "en": "Ealry Rave"
-      }
+      },
+      "originCountry": ""
     },
     {
       "id": "gmwnlmdms",
@@ -4208,14 +4486,20 @@
       },
       "bm": null,
       "bd": null,
-      "bp": "x"
+      "bp": "x",
+      "originCountry": ""
     },
     {
       "id": "gmwnmfwp77ii",
       "name": "Bouncy techno",
       "born": 1990,
       "desc": "",
-      "aliases": [],
+      "aliases": [
+        {
+          "text": "バウンシー・テクノ",
+          "lang": "ja"
+        }
+      ],
       "names": {
         "ja": "",
         "en": "Bouncy techno"
@@ -4223,7 +4507,8 @@
       "weight": null,
       "bm": null,
       "bd": null,
-      "bp": "x"
+      "bp": "x",
+      "originCountry": ""
     },
     {
       "id": "gmxg2i1w0",
@@ -4238,7 +4523,8 @@
         "en": ""
       },
       "bm": null,
-      "bd": null
+      "bd": null,
+      "originCountry": ""
     },
     {
       "id": "gmxg2j93k",
@@ -4253,7 +4539,8 @@
         "en": ""
       },
       "bm": null,
-      "bd": null
+      "bd": null,
+      "originCountry": ""
     },
     {
       "id": "gmxg2matk",
@@ -4268,7 +4555,8 @@
       },
       "bm": null,
       "bd": null,
-      "bp": null
+      "bp": null,
+      "originCountry": ""
     },
     {
       "id": "gmxg35li9",
@@ -4288,7 +4576,8 @@
       },
       "bm": null,
       "bd": null,
-      "bp": null
+      "bp": null,
+      "originCountry": ""
     },
     {
       "id": "gmxg5yh1m7b1",
@@ -4303,7 +4592,8 @@
       "weight": null,
       "bm": null,
       "bd": null,
-      "bp": null
+      "bp": null,
+      "originCountry": ""
     },
     {
       "id": "gmxg62fi4fz8",
@@ -4318,7 +4608,8 @@
       "weight": null,
       "bm": null,
       "bd": null,
-      "bp": null
+      "bp": null,
+      "originCountry": "日本"
     }
   ],
   "edges": [
@@ -7914,7 +8205,7 @@
           ]
         }
       ],
-      "desc": "# Hardcore Techno\n\n**Hardcore Techno**（ハードコア・テクノ）は、1990年代初頭から発展した、速いテンポとエネルギッシュなビートを特徴とする[EDM]の一形態を総称する広範な音楽ジャンルである。多くは高速な4つ打ちのリズムを基調とし、極めて多様なサブジャンルや派生スタイルを内包している。\n\n## 主な特徴と大別\n\n### **リズムとサウンド**\n高いBPMと激しい推進力が特徴であり、そのサウンドの傾向によって大きく二つの系統に分類されることが多い。\n* **[Gabber]（ガバ）系**: バスドラムを過剰に歪ませ、キックの低音域そのものがベースラインの役割を担う重厚で攻撃的なサウンドを特徴とする。\n* **[Core]系**: バスドラムの過度な歪みを抑え、ベースパートが独立した楽器として存在するものや、曲調の明るさやノリの良さを追求した[Happy Hardcore]・[英式激核]などの系統を含む。\n\n## 歴史的背景と展開\n\nヨーロッパ各地のクラブやレイヴシーンにおいて、テクノやアシッド・ハウスなどの高速化・先鋭化の過程で同時多発的に誕生した。以降、[Gabber]や[Breakbeat Hardcore]を源流としながら、超高速のキック連打を主体とする[Speedcore]や、日本独自の文脈と結びついた[J-CORE]・[ナードコア]など、多方面へと枝分かれし、現在に至るまでアンダーグラウンドおよびクラブミュージックの重要な一角を形成し続けている。"
+      "desc": "# Hardcore Techno\n\n**Hardcore Techno**（ハードコア・テクノ）は、1990年代初頭から発展した、速いテンポとエネルギッシュなビートを特徴とする[EDM]の一形態を総称する広範な音楽ジャンルである。多くは高速な4つ打ちのリズムを基調とし、極めて多様なサブジャンルや派生スタイルを内包している。\n\n## 主な特徴と大別\n\n### **リズムとサウンド**\n高いBPMと激しい推進力が特徴であり、そのサウンドの傾向によって大きく二つの系統に分類されることが多い。\n* **[Gabber]（ガバ）系**: バスドラムを過剰に歪ませ、キックの低音域そのものがベースラインの役割を担う重厚で攻撃的なサウンドを特徴とする。\n* **[Core]系**: バスドラムの過度な歪みを抑え、ベースパートが独立した楽器として存在するものや、曲調の明るさやノリの良さを追求した[Happy Hardcore]・[UK Hardcore]などの系統を含む。\n\n## 歴史的背景と展開\n\nヨーロッパ各地のクラブやレイヴシーンにおいて、テクノやアシッド・ハウスなどの高速化・先鋭化の過程で同時多発的に誕生した。以降、[Gabber]や[Breakbeat Hardcore]を源流としながら、超高速のキック連打を主体とする[Speedcore]や、日本独自の文脈と結びついた[J-CORE]・[ナードコア]など、多方面へと枝分かれし、現在に至るまでアンダーグラウンドおよびクラブミュージックの重要な一角を形成し続けている。"
     },
     {
       "id": "mmv9g3pcv",
@@ -8527,6 +8818,49 @@
         "gmv9bucf9"
       ],
       "desc": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "imxg6mmfodqz",
+      "title": "TR-909",
+      "year": 1988,
+      "ym": null,
+      "yd": null,
+      "yp": null,
+      "desc": "",
+      "genres": [
+        "tbk035"
+      ]
+    }
+  ],
+  "countries": [
+    {
+      "id": "cmxg7qvoj8c3",
+      "name": "日本",
+      "lat": 139.741357,
+      "lng": 35.658099,
+      "events": [
+        "emwk8o8z3",
+        "emwk8r007",
+        "emwk8u073",
+        "emwk9yyxe",
+        "emwnkfle8",
+        "emwnkhki2",
+        "emwnki935"
+      ],
+      "desc": ""
+    },
+    {
+      "id": "cmxh3x8agvsm",
+      "name": "アメリカ",
+      "lat": null,
+      "lng": null,
+      "desc": "",
+      "events": [
+        "emwnjsquq",
+        "emwnjvott"
+      ]
     }
   ]
 }

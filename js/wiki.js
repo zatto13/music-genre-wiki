@@ -70,7 +70,7 @@ function parseInline(raw) {
     if (targetC) {
       return `<a class="wlink" data-country="${targetC.id}" title="国: ${esc(targetC.name || '(無名)')}">${cleanLabel}</a>`;
     }
-    return `<a class="wlink missing" data-missing="${esc(rawQuery)}" title="未登録の国: ${esc(rawQuery)}">${cleanLabel}</a>`;
+    return `<a class="wlink missing" data-missing-country="${esc(rawQuery)}" title="未登録の国: ${esc(rawQuery)}">${cleanLabel}</a>`;
   });
 
   s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
@@ -500,6 +500,7 @@ function drawWiki() {
           <div class="wiki-sub">🌍 国</div>
           <h2 class="wiki-title">${esc(cObj.name || '(無名)')}</h2>
           <div class="wiki-sub">位置座標（緯度・経度）: <strong>${coordsText}</strong></div>
+          ${formatWikiText(cObj.desc)}
 
           <div class="wiki-section"><h3>🎵 この国での発祥ジャンル (${cGenres.length})</h3>
             ${cGenres.length ? `<div class="wiki-cards">
@@ -603,7 +604,7 @@ function drawWiki() {
       (x.aliases || []).some(a => aliasTextOf(a).toLowerCase().includes(q)) ||
       (r.aliases || []).some(a => aliasTextOf(a).toLowerCase().includes(q));
   });
-  const filteredC = (db.countries || []).filter(x => q && String(x.name || '').toLowerCase().includes(q));
+  const filteredC = (db.countries || []).filter(x => q && (String(x.name || '').toLowerCase().includes(q) || String(x.desc || '').toLowerCase().includes(q)));
   const filteredE = (db.events || []).filter(x => q && (String(x.title || '').toLowerCase().includes(q) || String(x.desc || '').toLowerCase().includes(q)));
   const filteredW = db.works.filter(x => q && (String(x.title || '').toLowerCase().includes(q) || String(x.artist || '').toLowerCase().includes(q)));
   const filteredI = (db.items || []).filter(x => q && (String(x.title || '').toLowerCase().includes(q) || String(x.desc || '').toLowerCase().includes(q)));
@@ -628,7 +629,7 @@ function drawWiki() {
         const eCount = typeof eventsOfCountry === 'function' ? eventsOfCountry(cx).length : 0;
         return `<div class="wiki-card" data-country="${cx.id}">
           <h4><span>${esc(cx.name || '(無名)')}</span><span class="hint">${formatCoords(cx)}</span></h4>
-          <p>発祥ジャンル ${gCount} 件 ／ 出来事 ${eCount} 件</p>
+          <p>${cx.desc ? esc(cx.desc) : `発祥ジャンル ${gCount} 件 ／ 出来事 ${eCount} 件`}</p>
         </div>`;
       }).join('')}
     </div></div>`;
@@ -645,7 +646,7 @@ function drawWiki() {
 
   if (filteredC.length) {
     portalHtml += `<div class="wiki-section"><h3>一致した国 (${filteredC.length}件)</h3><div class="wiki-cards">
-      ${filteredC.map(cx => `<div class="wiki-card" data-country="${cx.id}"><h4><span>🌍 ${esc(cx.name || '(無名)')}</span><span class="hint">${formatCoords(cx)}</span></h4></div>`).join('')}
+      ${filteredC.map(cx => `<div class="wiki-card" data-country="${cx.id}"><h4><span>🌍 ${esc(cx.name || '(無名)')}</span><span class="hint">${formatCoords(cx)}</span></h4><p>${esc(cx.desc || '')}</p></div>`).join('')}
     </div></div>`;
   }
   if (filteredE.length) {
@@ -676,6 +677,19 @@ document.addEventListener('click', e => {
   if (e.target.id === 'wikiHome') { wikiQuery = ''; sel = selM = selW = selE = selI = selC = null; render(); return; }
   if (e.target.id === 'jumpToTl') { setMode('tl'); return; }
 
+  const missCountry = e.target.closest('[data-missing-country]');
+  if (missCountry) {
+    const cName = missCountry.dataset.missingCountry;
+    if (confirm(`国記事「${cName}」を新規作成しますか？`)) {
+      if (!Array.isArray(db.countries)) db.countries = [];
+      const id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      db.countries.push({ id, name: cName, lat: null, lng: null, desc: '', events: [] });
+      selC = id; sel = selM = selW = selE = selI = null;
+      save(); render();
+    }
+    return;
+  }
+
   const miss = e.target.closest('[data-missing]');
   if (miss) {
     const newName = miss.dataset.missing;
@@ -684,19 +698,6 @@ document.addEventListener('click', e => {
       const curG = gen(sel);
       db.genres.push({ id, name: newName, born: curG && curG.born != null ? curG.born : 2000, desc: '' });
       sel = id; selM = selW = selE = selI = selC = null;
-      save(); render();
-    }
-    return;
-  }
-
-  const missCountry = e.target.closest('[data-missing-country]');
-  if (missCountry) {
-    const cName = missCountry.dataset.missingCountry;
-    if (confirm(`国記事「${cName}」を新規作成しますか？`)) {
-      if (!Array.isArray(db.countries)) db.countries = [];
-      const id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-      db.countries.push({ id, name: cName, lat: null, lng: null, events: [] });
-      selC = id; sel = selM = selW = selE = selI = null;
       save(); render();
     }
     return;

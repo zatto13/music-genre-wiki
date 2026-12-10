@@ -224,6 +224,7 @@ function drawCountryPanel(c) {
     <label>緯度<input id="f-clat" type="number" step="any" min="-90" max="90" value="${c.lat ?? ''}" placeholder="例: 51.5074"></label>
     <label>経度<input id="f-clng" type="number" step="any" min="-180" max="180" value="${c.lng ?? ''}" placeholder="例: -0.1278"></label>
   </div>
+  <label>説明<textarea id="f-cdesc" placeholder="音楽シーンの背景や特徴など...">${esc(c.desc || '')}</textarea></label>
   <div class="rel"><h4>その国での発祥ジャンル</h4><div class="chips">` +
     gl.map(g => `<span class="chip"><span data-go="${g.id}">${esc(g.name)}</span><button data-rmcg="${c.id}:${g.id}" title="この国から外す" aria-label="この国から外す">×</button></span>`).join('') +
     `</div><select data-addcg="${c.id}"><option value="">発祥ジャンルを追加する</option>` +

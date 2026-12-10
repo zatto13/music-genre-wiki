@@ -29,6 +29,7 @@ function addCountry() {
     name: '新しい国',
     lat: null,
     lng: null,
+    desc: '',
     events: []
   });
   selC = id;
@@ -189,6 +190,7 @@ document.addEventListener('click', ev => {
         (db.events || []).forEach(e => { if (e.desc) e.desc = syncText(e.desc); });
         db.works.forEach(w => { if (w.desc) w.desc = syncText(w.desc); });
         (db.items || []).forEach(it => { if (it.desc) it.desc = syncText(it.desc); });
+        (db.countries || []).forEach(c => { if (c.desc) c.desc = syncText(c.desc); });
 
         save(); render();
       }
@@ -440,7 +442,7 @@ document.addEventListener('change', ev => {
       save(); render();
     }
   }
-});
+}, true);
 
 document.addEventListener('input', ev => {
   const t = ev.target, id = t.id, v = t.value;
@@ -475,6 +477,7 @@ document.addEventListener('input', ev => {
   else if (id === 'f-cname' && cObj) cObj.name = v.trim();
   else if (id === 'f-clat' && cObj) { const n = parseFloat(v); cObj.lat = Number.isFinite(n) ? n : null; }
   else if (id === 'f-clng' && cObj) { const n = parseFloat(v); cObj.lng = Number.isFinite(n) ? n : null; }
+  else if (id === 'f-cdesc' && cObj) cObj.desc = v;
   else return;
   save();
   if (viewOpt.mode === 'wiki') drawWiki(); else drawTimeline();

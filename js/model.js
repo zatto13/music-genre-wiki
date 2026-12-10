@@ -97,6 +97,7 @@ function normalize() {
 
   db.countries.forEach(c => {
     c.name = String(c.name ?? '').trim();
+    c.desc = String(c.desc ?? '');
     const latNum = parseFloat(c.lat);
     c.lat = Number.isFinite(latNum) ? latNum : null;
     const lngNum = parseFloat(c.lng);
