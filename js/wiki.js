@@ -8,6 +8,14 @@ const aliasTagOf = a => {
   return typeof ALIAS_LANG_LABEL === 'object' && ALIAS_LANG_LABEL[a.lang] ? ALIAS_LANG_LABEL[a.lang] : a.lang;
 };
 
+function formatCoords(c) {
+  if (!c) return '<span class="hint">—</span>';
+  const hasLat = typeof c.lat === 'number' && Number.isFinite(c.lat);
+  const hasLng = typeof c.lng === 'number' && Number.isFinite(c.lng);
+  if (!hasLat && !hasLng) return '<span class="hint">—</span>';
+  return `${hasLat ? c.lat : '?'}, ${hasLng ? c.lng : '?'}`;
+}
+
 function parseInline(raw) {
   let s = esc(raw);
 
@@ -48,6 +56,21 @@ function parseInline(raw) {
       return `<a class="wlink" data-item="${targetI.id}" title="アイテム: ${esc(targetI.title || '(無題)')}">${cleanLabel}</a>`;
     }
     return `<a class="wlink missing" data-missing="${esc(rawQuery)}" title="未登録のアイテム: ${esc(rawQuery)}">${cleanLabel}</a>`;
+  });
+
+  // [表示名](/country/国名) 形式の内部国リンク
+  s = s.replace(/\[([^\]]+)\]\((\/country\/[^)]+)\)/g, (_, label, countryPath) => {
+    const cleanLabel = label.trim();
+    const rawQuery = countryPath.replace(/^\/country\//i, '').trim();
+    const cQuery = rawQuery.toLowerCase();
+    const targetC = (db.countries || []).find(c =>
+      String(c.id || '').toLowerCase() === cQuery ||
+      String(c.name || '').toLowerCase() === cQuery
+    );
+    if (targetC) {
+      return `<a class="wlink" data-country="${targetC.id}" title="国: ${esc(targetC.name || '(無名)')}">${cleanLabel}</a>`;
+    }
+    return `<a class="wlink missing" data-missing="${esc(rawQuery)}" title="未登録の国: ${esc(rawQuery)}">${cleanLabel}</a>`;
   });
 
   s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
@@ -94,6 +117,9 @@ function parseInline(raw) {
 
     const targetI = (db.items || []).find(it => String(it.title || '').toLowerCase() === low);
     if (targetI) return `<a class="wlink" data-item="${targetI.id}">📌${label}</a>`;
+
+    const targetC = (db.countries || []).find(c => String(c.name || '').toLowerCase() === low);
+    if (targetC) return `<a class="wlink" data-country="${targetC.id}">🌍${label}</a>`;
 
     return `<a class="wlink missing" data-missing="${esc(name)}" title="未登録の項目（クリックで新規作成）">${label}</a>`;
   });
@@ -273,11 +299,15 @@ function drawWiki() {
   const box = $('#wiki');
   if (!box || viewOpt.mode !== 'wiki') return;
 
-  const hasSelection = Boolean(sel || selM || selW || selE || (typeof selI !== 'undefined' && selI));
+  const hasSelection = Boolean(
+    sel || selM || selW || selE ||
+    (typeof selI !== 'undefined' && selI) ||
+    (typeof selC !== 'undefined' && selC)
+  );
   const navHtml = `
     <div class="wiki-nav">
       <button id="wikiHome">📚 全ジャンル目次</button>
-      <input type="search" id="wikiSearch" placeholder="ジャンル・作品・出来事・アイテムを検索..." value="${esc(wikiQuery)}">
+      <input type="search" id="wikiSearch" placeholder="ジャンル・国・作品・出来事・アイテムを検索..." value="${esc(wikiQuery)}">
       ${hasSelection ? `<button id="jumpToTl" title="この項目を選択した状態で年表に戻ります">📍 年表上の位置を見る</button>` : ''}
     </div>`;
 
@@ -298,6 +328,15 @@ function drawWiki() {
     const relWorks = db.works.filter(w => (w.genres || []).includes(g.id)).sort((a,b) => (tOf(a)||0) - (tOf(b)||0));
     const relEvents = (db.events || []).filter(e => (e.genres || []).includes(g.id)).sort((a,b) => (tOf(a)||0) - (tOf(b)||0));
     const relItems = (db.items || []).filter(it => (it.genres || []).includes(g.id)).sort((a,b) => (tOf(a)||0) - (tOf(b)||0));
+
+    const matchedCountry = g.originCountry && typeof findCountryByRef === 'function'
+      ? findCountryByRef(g.originCountry)
+      : null;
+    const originCountryHtml = g.originCountry
+      ? (matchedCountry
+          ? `<a class="wlink" data-country="${matchedCountry.id}">${esc(matchedCountry.name || g.originCountry)}</a>`
+          : `<a class="wlink missing" data-missing-country="${esc(g.originCountry)}" title="国記事「${esc(g.originCountry)}」を新規作成">${esc(g.originCountry)}</a>`)
+      : '<span class="hint">—</span>';
 
     const chipLinks = arr => arr.length
       ? arr.map(x => `<a class="wlink" data-go="${x.id}">${esc(entityLabel(x))}</a>`).join('、')
@@ -353,7 +392,7 @@ function drawWiki() {
           <div class="wiki-infobox-head" style="background:${headBg};color:${headFg}">${esc(curLabel.name)}</div>
           <table>
             <tr><th>誕生時期</th><td>${dlabel(g)}</td></tr>
-            <tr><th>発祥国</th><td>${g.originCountry ? esc(g.originCountry) : '<span class="hint">—</span>'}</td></tr>
+            <tr><th>発祥国</th><td>${originCountryHtml}</td></tr>
             <tr><th>別名</th><td>${aliasHtml}</td></tr>
             <tr><th>大ジャンル</th><td>${mList.length ? mList.map(m => `<a class="wlink" data-major="${m.id}">${esc(m.name)}</a>`).join('、') : '<span class="hint">未所属</span>'}</td></tr>
             <tr><th>上位系統</th><td>${chipLinks(upG)}</td></tr>
@@ -448,7 +487,52 @@ function drawWiki() {
     return;
   }
 
-  // 3. 出来事・作品・汎用アイテムが選択されている場合
+  // 3. 国・出来事・作品・汎用アイテムが選択されている場合
+  const cObj = (typeof selC !== 'undefined' && selC) ? (db.countries || []).find(x => x.id === selC) : null;
+  if (cObj && !wikiQuery) {
+    const cGenres = (typeof genresOfCountry === 'function' ? genresOfCountry(cObj) : []).sort(byBorn);
+    const cEvents = (typeof eventsOfCountry === 'function' ? eventsOfCountry(cObj) : []).sort((a,b) => (tOf(a)||0) - (tOf(b)||0));
+    const coordsText = formatCoords(cObj);
+
+    box.innerHTML = `<div class="wiki-wrap">${navHtml}
+      <article class="wiki-article">
+        <div class="wiki-main">
+          <div class="wiki-sub">🌍 国</div>
+          <h2 class="wiki-title">${esc(cObj.name || '(無名)')}</h2>
+          <div class="wiki-sub">位置座標（緯度・経度）: <strong>${coordsText}</strong></div>
+
+          <div class="wiki-section"><h3>🎵 この国での発祥ジャンル (${cGenres.length})</h3>
+            ${cGenres.length ? `<div class="wiki-cards">
+              ${cGenres.map(gx => `<div class="wiki-card" data-go="${gx.id}">
+                <h4><span>${esc(wGLabel(gx).name)}</span><span class="hint">${dlabel(gx)}</span></h4>
+                ${gx.desc ? `<p>${esc(gx.desc)}</p>` : ''}
+              </div>`).join('')}
+            </div>` : '<p class="hint">登録されている発祥ジャンルはありません。</p>'}
+          </div>
+
+          <div class="wiki-section"><h3>⚡ この国での出来事 (${cEvents.length})</h3>
+            ${cEvents.length ? `<div class="wiki-cards">
+              ${cEvents.map(evx => `<div class="wiki-card" data-event="${evx.id}">
+                <h4><span>${esc(evx.title || '(無題)')}</span><span class="hint">${dlabel(evx)}</span></h4>
+                ${evx.desc ? `<p>${esc(evx.desc)}</p>` : ''}
+              </div>`).join('')}
+            </div>` : '<p class="hint">登録されている出来事はありません。</p>'}
+          </div>
+        </div>
+
+        <aside class="wiki-infobox">
+          <div class="wiki-infobox-head">${esc(cObj.name || '(無名)')}</div>
+          <table>
+            <tr><th>位置座標</th><td>${coordsText}</td></tr>
+            <tr><th>発祥ジャンル</th><td>${cGenres.length ? cGenres.map(gx => `<a class="wlink" data-go="${gx.id}">${esc(wGLabel(gx).name)}</a>`).join('、') : '<span class="hint">—</span>'}</td></tr>
+            <tr><th>出来事</th><td>${cEvents.length ? cEvents.map(evx => `<a class="wlink" data-event="${evx.id}">${esc(evx.title || '(無題)')}</a>`).join('、') : '<span class="hint">—</span>'}</td></tr>
+          </table>
+        </aside>
+      </article>
+    </div>`;
+    return;
+  }
+
   const ev = (db.events || []).find(x => x.id === selE);
   if (ev && !wikiQuery) {
     const gl = (ev.genres || []).map(gen).filter(Boolean);
@@ -519,6 +603,7 @@ function drawWiki() {
       (x.aliases || []).some(a => aliasTextOf(a).toLowerCase().includes(q)) ||
       (r.aliases || []).some(a => aliasTextOf(a).toLowerCase().includes(q));
   });
+  const filteredC = (db.countries || []).filter(x => q && String(x.name || '').toLowerCase().includes(q));
   const filteredE = (db.events || []).filter(x => q && (String(x.title || '').toLowerCase().includes(q) || String(x.desc || '').toLowerCase().includes(q)));
   const filteredW = db.works.filter(x => q && (String(x.title || '').toLowerCase().includes(q) || String(x.artist || '').toLowerCase().includes(q)));
   const filteredI = (db.items || []).filter(x => q && (String(x.title || '').toLowerCase().includes(q) || String(x.desc || '').toLowerCase().includes(q)));
@@ -536,6 +621,19 @@ function drawWiki() {
     </div>`).join('')}
   </div></div>`;
 
+  if (!q && (db.countries || []).length) {
+    portalHtml += `<div class="wiki-section"><h3>🌍 国一覧 (${db.countries.length}件)</h3><div class="wiki-cards">
+      ${db.countries.map(cx => {
+        const gCount = typeof genresOfCountry === 'function' ? genresOfCountry(cx).length : 0;
+        const eCount = typeof eventsOfCountry === 'function' ? eventsOfCountry(cx).length : 0;
+        return `<div class="wiki-card" data-country="${cx.id}">
+          <h4><span>${esc(cx.name || '(無名)')}</span><span class="hint">${formatCoords(cx)}</span></h4>
+          <p>発祥ジャンル ${gCount} 件 ／ 出来事 ${eCount} 件</p>
+        </div>`;
+      }).join('')}
+    </div></div>`;
+  }
+
   if (!q && (db.items || []).length) {
     portalHtml += `<div class="wiki-section"><h3>📌 アイテム一覧 (${db.items.length}件)</h3><div class="wiki-cards">
       ${[...db.items].sort((a,b) => (tOf(a)||0) - (tOf(b)||0)).map(x => `<div class="wiki-card" data-item="${x.id}">
@@ -545,6 +643,11 @@ function drawWiki() {
     </div></div>`;
   }
 
+  if (filteredC.length) {
+    portalHtml += `<div class="wiki-section"><h3>一致した国 (${filteredC.length}件)</h3><div class="wiki-cards">
+      ${filteredC.map(cx => `<div class="wiki-card" data-country="${cx.id}"><h4><span>🌍 ${esc(cx.name || '(無名)')}</span><span class="hint">${formatCoords(cx)}</span></h4></div>`).join('')}
+    </div></div>`;
+  }
   if (filteredE.length) {
     portalHtml += `<div class="wiki-section"><h3>一致した出来事 (${filteredE.length}件)</h3><div class="wiki-cards">
       ${filteredE.map(x => `<div class="wiki-card" data-event="${x.id}"><h4><span>⚡ ${esc(x.title)}</span><span class="hint">${dlabel(x)}</span></h4><p>${esc(x.desc || '')}</p></div>`).join('')}
@@ -570,7 +673,7 @@ function drawWiki() {
 document.addEventListener('click', e => {
   if (e.target.id === 'modeTl') { setMode('tl'); return; }
   if (e.target.id === 'modeWiki') { setMode('wiki'); return; }
-  if (e.target.id === 'wikiHome') { wikiQuery = ''; sel = selM = selW = selE = selI = null; render(); return; }
+  if (e.target.id === 'wikiHome') { wikiQuery = ''; sel = selM = selW = selE = selI = selC = null; render(); return; }
   if (e.target.id === 'jumpToTl') { setMode('tl'); return; }
 
   const miss = e.target.closest('[data-missing]');
@@ -580,13 +683,26 @@ document.addEventListener('click', e => {
       const id = 'g' + Date.now().toString(36);
       const curG = gen(sel);
       db.genres.push({ id, name: newName, born: curG && curG.born != null ? curG.born : 2000, desc: '' });
-      sel = id; selM = selW = selE = selI = null;
+      sel = id; selM = selW = selE = selI = selC = null;
       save(); render();
     }
     return;
   }
 
-  if (viewOpt.mode === 'wiki' && (e.target.closest('[data-go]') || e.target.closest('[data-major]') || e.target.closest('[data-work]') || e.target.closest('[data-event]') || e.target.closest('[data-item]'))) {
+  const missCountry = e.target.closest('[data-missing-country]');
+  if (missCountry) {
+    const cName = missCountry.dataset.missingCountry;
+    if (confirm(`国記事「${cName}」を新規作成しますか？`)) {
+      if (!Array.isArray(db.countries)) db.countries = [];
+      const id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      db.countries.push({ id, name: cName, lat: null, lng: null, events: [] });
+      selC = id; sel = selM = selW = selE = selI = null;
+      save(); render();
+    }
+    return;
+  }
+
+  if (viewOpt.mode === 'wiki' && (e.target.closest('[data-go]') || e.target.closest('[data-major]') || e.target.closest('[data-work]') || e.target.closest('[data-event]') || e.target.closest('[data-item]') || e.target.closest('[data-country]'))) {
     wikiQuery = '';
   }
 });
@@ -602,9 +718,9 @@ document.addEventListener('dblclick', e => {
   const node = e.target.closest('.node');
   const evnode = e.target.closest('.evnode');
   const work = e.target.closest('.work');
-  if (node) { sel = node.dataset.go; selM = selW = selE = selI = null; setMode('wiki'); }
-  else if (evnode) { selE = evnode.dataset.event; sel = selM = selW = selI = null; setMode('wiki'); }
-  else if (work) { selW = work.dataset.work; sel = selM = selE = selI = null; setMode('wiki'); }
+  if (node) { sel = node.dataset.go; selM = selW = selE = selI = selC = null; setMode('wiki'); }
+  else if (evnode) { selE = evnode.dataset.event; sel = selM = selW = selI = selC = null; setMode('wiki'); }
+  else if (work) { selW = work.dataset.work; sel = selM = selE = selI = selC = null; setMode('wiki'); }
 });
 
 function setMode(m) {

@@ -57,11 +57,52 @@ function normalizeAliases(raw) {
   return out;
 }
 
+function findCountryByRef(ref) {
+  const q = String(ref ?? '').trim().toLowerCase();
+  if (!q) return null;
+  return (db.countries || []).find(c =>
+    String(c.id || '').toLowerCase() === q ||
+    String(c.name || '').toLowerCase() === q
+  ) || null;
+}
+
+function genresOfCountry(c) {
+  if (!c) return [];
+  const cid = String(c.id || '').toLowerCase();
+  const cname = String(c.name || '').toLowerCase();
+  return (db.genres || []).filter(g => {
+    const oc = String(g.originCountry ?? '').trim().toLowerCase();
+    return oc && (oc === cid || oc === cname);
+  });
+}
+
+function eventsOfCountry(c) {
+  if (!c) return [];
+  const linkedIds = new Set(c.events || []);
+  const cid = String(c.id || '').toLowerCase();
+  const cname = String(c.name || '').toLowerCase();
+  return (db.events || []).filter(ev => {
+    if (linkedIds.has(ev.id)) return true;
+    const ec = String(ev.country ?? '').trim().toLowerCase();
+    return ec && (ec === cid || ec === cname);
+  });
+}
+
 function normalize() {
   if (!Array.isArray(db.majors)) db.majors = [];
   if (!Array.isArray(db.works)) db.works = [];
   if (!Array.isArray(db.events)) db.events = [];
   if (!Array.isArray(db.items)) db.items = [];
+  if (!Array.isArray(db.countries)) db.countries = [];
+
+  db.countries.forEach(c => {
+    c.name = String(c.name ?? '').trim();
+    const latNum = parseFloat(c.lat);
+    c.lat = Number.isFinite(latNum) ? latNum : null;
+    const lngNum = parseFloat(c.lng);
+    c.lng = Number.isFinite(lngNum) ? lngNum : null;
+    if (!Array.isArray(c.events)) c.events = [];
+  });
 
   db.works.forEach(w => {
     w.title = String(w.title ?? '');

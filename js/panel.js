@@ -18,7 +18,7 @@ function subsHtml(m, mem) {
 function enhanceSelects() {
   document.querySelectorAll('#panel select').forEach(sel => {
     if (sel.dataset.enhanced) return;
-    if (!sel.dataset.add && !sel.dataset.addroot && !sel.dataset.addwg && !sel.dataset.addeg && !sel.dataset.addig && !sel.dataset.addsubroot) return;
+    if (!sel.dataset.add && !sel.dataset.addroot && !sel.dataset.addwg && !sel.dataset.addeg && !sel.dataset.addig && !sel.dataset.addcg && !sel.dataset.addce && !sel.dataset.addsubroot) return;
     sel.dataset.enhanced = '1';
     
     const wrap = document.createElement('div');
@@ -213,6 +213,32 @@ function drawItemPanel(it) {
   enhanceSelects();
 }
 
+function drawCountryPanel(c) {
+  const gl = (typeof genresOfCountry === 'function' ? genresOfCountry(c) : []).sort(byBorn);
+  const el = (typeof eventsOfCountry === 'function' ? eventsOfCountry(c) : []).sort((a,b) => (tOf(a)||0) - (tOf(b)||0));
+  const gIds = new Set(gl.map(g => g.id));
+  const eIds = new Set(el.map(e => e.id));
+
+  let h = `<label>国名<input id="f-cname" value="${esc(c.name || '')}"></label>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <label>緯度<input id="f-clat" type="number" step="any" min="-90" max="90" value="${c.lat ?? ''}" placeholder="例: 51.5074"></label>
+    <label>経度<input id="f-clng" type="number" step="any" min="-180" max="180" value="${c.lng ?? ''}" placeholder="例: -0.1278"></label>
+  </div>
+  <div class="rel"><h4>その国での発祥ジャンル</h4><div class="chips">` +
+    gl.map(g => `<span class="chip"><span data-go="${g.id}">${esc(g.name)}</span><button data-rmcg="${c.id}:${g.id}" title="この国から外す" aria-label="この国から外す">×</button></span>`).join('') +
+    `</div><select data-addcg="${c.id}"><option value="">発祥ジャンルを追加する</option>` +
+    [...db.genres].sort(byBorn).filter(g => !gIds.has(g.id)).map(g => `<option value="${g.id}">${esc(g.name)}(${yr(g)})</option>`).join('') +
+    `</select></div>
+  <div class="rel"><h4>その国での出来事</h4><div class="chips">` +
+    el.map(ev => `<span class="chip"><span data-event="${ev.id}">${esc(ev.title || '(無題)')}</span><button data-rmce="${c.id}:${ev.id}" title="この国から外す" aria-label="この国から外す">×</button></span>`).join('') +
+    `</div><select data-addce="${c.id}"><option value="">出来事を追加する</option>` +
+    (db.events || []).filter(ev => !eIds.has(ev.id)).map(ev => `<option value="${ev.id}">${esc(ev.title || '(無題)')}(${yr(ev)})</option>`).join('') +
+    `</select></div>
+  <button class="del" id="delC">この国を削除</button>`;
+  $('#panel').innerHTML = h;
+  enhanceSelects();
+}
+
 function drawPanel() {
   if (selW) {
     const wk = db.works.find(x => x.id === selW);
@@ -228,6 +254,11 @@ function drawPanel() {
     const it = (db.items || []).find(x => x.id === selI);
     if (it) return drawItemPanel(it);
     selI = null;
+  }
+  if (typeof selC !== 'undefined' && selC) {
+    const c = (db.countries || []).find(x => x.id === selC);
+    if (c) return drawCountryPanel(c);
+    selC = null;
   }
   if (sel) {
     const g = gen(sel);
@@ -251,6 +282,11 @@ function drawPanel() {
       h += db.majors.map(m => `<div class="chip major-item" draggable="true" data-mid="${m.id}" style="cursor:grab;padding:6px 12px;justify-content:flex-start;"><span data-major="${m.id}" style="flex:1;"><i class="dot" style="background:${m.color}"></i>${esc(m.name)}</span><span style="color:var(--sub);font-size:16px;cursor:grab;">≡</span></div>`).join('');
       h += '</div></div>';
     }
+    if (db.countries && db.countries.length) {
+      h += '<div class="rel"><h4>国一覧</h4><div class="chips">';
+      h += db.countries.map(c => `<span class="chip"><span data-country="${c.id}">${esc(c.name || '(無名)')}</span></span>`).join('');
+      h += '</div></div>';
+    }
     if (db.events && db.events.length) {
       h += '<div class="rel"><h4>出来事一覧</h4><div class="chips">';
       h += db.events.map(e => `<span class="chip"><span data-event="${e.id}">${esc(e.title || '(無題)')}</span></span>`).join('');
@@ -266,8 +302,8 @@ function drawPanel() {
       h += db.items.map(it => `<span class="chip"><span data-item="${it.id}">${esc(it.title || '(無題)')}</span></span>`).join('');
       h += '</div></div>';
     }
-    if (!db.majors.length && !db.works.length && !(db.events && db.events.length) && !(db.items && db.items.length)) {
-      h += '<p class="hint">大ジャンルや作品・出来事・アイテムがありません。</p>';
+    if (!db.majors.length && !db.works.length && !(db.events && db.events.length) && !(db.items && db.items.length) && !(db.countries && db.countries.length)) {
+      h += '<p class="hint">大ジャンルや国・作品・出来事・アイテムがありません。</p>';
     }
     $('#panel').innerHTML = h;
 
@@ -328,9 +364,10 @@ function drawPanel() {
     return;
   }
 
-  const countryOptions = [...new Set(
-    db.genres.map(x => String(x.originCountry ?? '').trim()).filter(Boolean)
-  )];
+  const countryOptions = [...new Set([
+    ...(db.countries || []).map(c => String(c.name ?? '').trim()).filter(Boolean),
+    ...db.genres.map(x => String(x.originCountry ?? '').trim()).filter(Boolean)
+  ])];
 
   let h = `<label>名前<input id="f-name" value="${esc(g.name)}"></label>
 <label>発祥国<input id="f-country" list="country-list" value="${esc(g.originCountry || '')}" placeholder="例: イギリス、日本、アメリカ...">

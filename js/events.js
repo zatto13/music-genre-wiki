@@ -1,4 +1,5 @@
 if (typeof selI === 'undefined') window.selI = null;
+if (typeof selC === 'undefined') window.selC = null;
 
 function addItem(gid = null) {
   if (!Array.isArray(db.items)) db.items = [];
@@ -15,7 +16,23 @@ function addItem(gid = null) {
     genres: gid ? [gid] : []
   });
   selI = id;
-  sel = selM = selW = selE = null;
+  sel = selM = selW = selE = selC = null;
+  save();
+  render();
+}
+
+function addCountry() {
+  if (!Array.isArray(db.countries)) db.countries = [];
+  const id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  db.countries.push({
+    id,
+    name: '新しい国',
+    lat: null,
+    lng: null,
+    events: []
+  });
+  selC = id;
+  sel = selM = selW = selE = selI = null;
   save();
   render();
 }
@@ -41,9 +58,12 @@ document.addEventListener('click', ev => {
         wk = t.closest('[data-work]'),
         evEl = t.closest('[data-event]'),
         itEl = t.closest('[data-item]'),
+        ctEl = t.closest('[data-country]'),
         rmwg = t.closest('[data-rmwg]'),
         rmeg = t.closest('[data-rmeg]'),
         rmig = t.closest('[data-rmig]'),
+        rmcg = t.closest('[data-rmcg]'),
+        rmce = t.closest('[data-rmce]'),
         rmsub = t.closest('[data-rmsubroot]'),
         delsub = t.closest('[data-delsub]'),
         mvm = t.closest('[data-mvm]'),
@@ -85,6 +105,26 @@ document.addEventListener('click', ev => {
   if (rmig) {
     const [iid, gid] = rmig.dataset.rmig.split(':'), itObj = (db.items || []).find(x => x.id === iid);
     if (itObj) itObj.genres = itObj.genres.filter(x => x !== gid);
+    save(); render(); return;
+  }
+
+  if (rmcg) {
+    const [cid, gid] = rmcg.dataset.rmcg.split(':');
+    const gObj = gen(gid);
+    if (gObj) gObj.originCountry = '';
+    save(); render(); return;
+  }
+
+  if (rmce) {
+    const [cid, eid] = rmce.dataset.rmce.split(':');
+    const cObj = (db.countries || []).find(x => x.id === cid);
+    if (cObj) {
+      cObj.events = (cObj.events || []).filter(id => id !== eid);
+      const eObj = (db.events || []).find(x => x.id === eid);
+      if (eObj && String(eObj.country || '').toLowerCase() === String(cObj.name || '').toLowerCase()) {
+        eObj.country = '';
+      }
+    }
     save(); render(); return;
   }
 
@@ -175,46 +215,54 @@ document.addEventListener('click', ev => {
 
   if (mj) {
     selM = mj.dataset.major;
-    sel = selW = selE = selI = null;
+    sel = selW = selE = selI = selC = null;
     render();
     return;
   }
   if (wk) {
     selW = wk.dataset.work;
-    sel = selM = selE = selI = null;
+    sel = selM = selE = selI = selC = null;
     render();
     return;
   }
   if (evEl) {
     selE = evEl.dataset.event;
-    sel = selM = selW = selI = null;
+    sel = selM = selW = selI = selC = null;
     render();
     return;
   }
   if (itEl) {
     selI = itEl.dataset.item;
-    sel = selM = selW = selE = null;
+    sel = selM = selW = selE = selC = null;
+    render();
+    return;
+  }
+  if (ctEl) {
+    selC = ctEl.dataset.country;
+    sel = selM = selW = selE = selI = null;
     render();
     return;
   }
   if (go) {
     const gid = go.dataset.go;
     if (db.majors.some(x => x.id === gid)) {
-      selM = gid; sel = selW = selE = selI = null;
+      selM = gid; sel = selW = selE = selI = selC = null;
     } else if ((db.events || []).some(x => x.id === gid)) {
-      selE = gid; sel = selM = selW = selI = null;
+      selE = gid; sel = selM = selW = selI = selC = null;
     } else if ((db.works || []).some(x => x.id === gid)) {
-      selW = gid; sel = selM = selE = selI = null;
+      selW = gid; sel = selM = selE = selI = selC = null;
     } else if ((db.items || []).some(x => x.id === gid)) {
-      selI = gid; sel = selM = selW = selE = null;
+      selI = gid; sel = selM = selW = selE = selC = null;
+    } else if ((db.countries || []).some(x => x.id === gid)) {
+      selC = gid; sel = selM = selW = selE = selI = null;
     } else {
-      sel = gid; selM = selW = selE = selI = null;
+      sel = gid; selM = selW = selE = selI = selC = null;
     }
     render();
     return;
   }
 
-  if (t.id === 'svg') { sel = selM = selW = selE = selI = null; render(); return; }
+  if (t.id === 'svg') { sel = selM = selW = selE = selI = selC = null; render(); return; }
 
   if (t.id === 'del') {
     const g = gen(sel);
@@ -253,6 +301,7 @@ document.addEventListener('click', ev => {
     if (eObj && confirm(`出来事「${eObj.title}」を削除します。`)) {
       db.events = db.events.filter(x => x.id !== selE);
       db.edges = db.edges.filter(e => e.a !== selE && e.b !== selE);
+      (db.countries || []).forEach(c => { c.events = (c.events || []).filter(id => id !== selE); });
       selE = null; save(); render();
     }
     return;
@@ -263,6 +312,20 @@ document.addEventListener('click', ev => {
     if (itObj && confirm(`アイテム「${itObj.title}」を削除します。`)) {
       db.items = db.items.filter(x => x.id !== selI);
       selI = null; save(); render();
+    }
+    return;
+  }
+
+  if (t.id === 'delC') {
+    const cObj = (db.countries || []).find(x => x.id === selC);
+    if (cObj && confirm(`国「${cObj.name || '(無名)'}」を削除します。`)) {
+      const cname = String(cObj.name || '').toLowerCase();
+      db.genres.forEach(g => {
+        const oc = String(g.originCountry || '').toLowerCase();
+        if (oc === cObj.id.toLowerCase() || (cname && oc === cname)) g.originCountry = '';
+      });
+      db.countries = (db.countries || []).filter(x => x.id !== selC);
+      selC = null; save(); render();
     }
     return;
   }
@@ -296,10 +359,19 @@ document.addEventListener('click', ev => {
 
 document.addEventListener('change', ev => {
   const t = ev.target;
-  if (t.id === 'addMenu' && t.value === 'item') {
-    t.value = '';
-    addItem(sel);
-    return;
+  if (t.id === 'addMenu') {
+    if (t.value === 'item') {
+      ev.stopImmediatePropagation();
+      t.value = '';
+      addItem(sel);
+      return;
+    }
+    if (t.value === 'country') {
+      ev.stopImmediatePropagation();
+      t.value = '';
+      addCountry();
+      return;
+    }
   }
 
   if (t.id === 'f-wpick' && t.files && t.files[0]) {
@@ -353,6 +425,20 @@ document.addEventListener('change', ev => {
     const itObj = (db.items || []).find(x => x.id === (fromGenre ? t.value : selI)), gid = fromGenre ? sel : t.value;
     if (itObj && !itObj.genres.includes(gid)) itObj.genres.push(gid);
     save(); render();
+  } else if (t.dataset.addcg) {
+    const cObj = (db.countries || []).find(x => x.id === t.dataset.addcg);
+    const gObj = gen(t.value);
+    if (cObj && gObj) {
+      gObj.originCountry = cObj.name || cObj.id;
+      save(); render();
+    }
+  } else if (t.dataset.addce) {
+    const cObj = (db.countries || []).find(x => x.id === t.dataset.addce);
+    if (cObj) {
+      if (!Array.isArray(cObj.events)) cObj.events = [];
+      if (!cObj.events.includes(t.value)) cObj.events.push(t.value);
+      save(); render();
+    }
   }
 });
 
@@ -360,7 +446,8 @@ document.addEventListener('input', ev => {
   const t = ev.target, id = t.id, v = t.value;
   const g = gen(sel), m = db.majors.find(x => x.id === selM),
         w = db.works.find(x => x.id === selW), eObj = (db.events || []).find(x => x.id === selE),
-        itObj = (db.items || []).find(x => x.id === selI);
+        itObj = (db.items || []).find(x => x.id === selI),
+        cObj = (db.countries || []).find(x => x.id === selC);
 
   if (id === 'f-name' && g) g.name = v || '(無名)';
   else if (id === 'f-country' && g) g.originCountry = v.trim();
@@ -385,6 +472,9 @@ document.addEventListener('input', ev => {
   else if (id === 'f-ititle' && itObj) itObj.title = v;
   else if (DMAP[id] && itObj && id.startsWith('f-i')) { setDateField(itObj, id, v); updatePrev(itObj); }
   else if (id === 'f-idesc' && itObj) itObj.desc = v;
+  else if (id === 'f-cname' && cObj) cObj.name = v.trim();
+  else if (id === 'f-clat' && cObj) { const n = parseFloat(v); cObj.lat = Number.isFinite(n) ? n : null; }
+  else if (id === 'f-clng' && cObj) { const n = parseFloat(v); cObj.lng = Number.isFinite(n) ? n : null; }
   else return;
   save();
   if (viewOpt.mode === 'wiki') drawWiki(); else drawTimeline();
